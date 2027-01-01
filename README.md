@@ -2,7 +2,7 @@
 
 A private voice diary for iPhone. Speech recognition and the language model run on the phone; diary content never leaves it.
 
-Status: M2 (typed diary, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
+Status: M3 (typed and spoken diary, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
 
 ## Build
 
@@ -30,6 +30,8 @@ Developer tools:
 python3 tools/gen_manifest.py    # refresh App/models.json from Hugging Face
 python3 tools/check_strings.py   # find Bangla text missing from the String Catalog
 ```
+
+The live recognition test needs a folder with `bn.tzf`, `silero_vad.onnx` and `speech.wav`. Pass it as `TEST_RUNNER_ASR_DIR`.
 
 The setup download test uses the real network and needs a fresh install. Enable it with `TEST_RUNNER_NETWORK=1`.
 

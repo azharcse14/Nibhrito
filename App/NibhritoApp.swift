@@ -7,12 +7,14 @@ struct NibhritoApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var store = DiaryStore()
     @State private var lock = AppLock()
+    @State private var session = VoiceSession(speech: TinyASRSpeechEngine())
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(store)
                 .environment(lock)
+                .environment(session)
                 .tint(.brand)
         }
     }
@@ -43,6 +45,7 @@ extension Color {
 struct RootView: View {
     @Environment(DiaryStore.self) private var store
     @Environment(AppLock.self) private var lock
+    @Environment(VoiceSession.self) private var session
     @AppStorage("setupDone") private var setupDone = false
     @State private var openFailed = false
 
@@ -77,7 +80,11 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
             lock.didEnterBackground()
+            session.cancel()  // what was heard so far is already in the draft
             try? store.persistDraft()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+            Task { await session.releaseMemory() }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification)) { _ in
             lock.willEnterForeground()

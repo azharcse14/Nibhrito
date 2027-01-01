@@ -27,7 +27,7 @@ Results of the VERIFY items in `SPEC.md`, and every deviation from it. Checked o
 - Calls block. Run them on a user-initiated queue, never on the main actor.
 - Events: `commit` appends final words, `partial` replaces the provisional text (`open` + `tail`), `eou` gives an end-of-turn score, `replace` only occurs with the optional paragraph model.
 - `push` throws on any sample outside [-1, 1], so clamp after resampling.
-- Smoke test on a Mac with the real `bn` pack and a synthetic Bangla voice (6.8 s, two sentences): correct except `নিয়ে` heard as `নিজে` and `মেঘ` as `মেঘও`. This used the file API, not streaming, and not an iPhone.
+- Smoke test on a Mac with the real `bn` pack and a synthetic Bangla voice (6.8 s, two sentences): correct except `নিয়ে` heard as `নিজে` and `মেঘ` as `মেঘও`. This used the file API. The app's streaming engine gives the same result in the simulator (see M3). Neither was on an iPhone.
 - The package says it has not been tested on a physical iPhone. M3 must do that.
 
 **Risk:** the package is days old, has one maintainer, and ships a prebuilt binary. It includes its build script, source commit (`c2e03f2`) and patch, so we can rebuild it. The fallback in the spec is also available: upstream has the `c-api` feature and `include/tinyasr.h`, but no tags or releases, so pin a commit.
@@ -85,3 +85,12 @@ No file needs a login. All three large files returned partial content for range 
 - The lock applies only after setup. Before that there is no diary, and the user has not chosen a lock.
 - Import accepts the exact file from the manifest URL, still compressed for the speech files.
 - The privacy manifest was added now, because disk space and UserDefaults need declared reasons.
+
+### M3
+- Each `SpeechEvent` carries the whole text heard so far, not only the new words. TinyASR may still change its provisional words, so the receiver can simply replace its copy. The first, empty `partial` means the microphone is live.
+- Speech goes into the same editable draft as typing, and the user saves it. About one word in seven is wrong in published tests, so saving unseen text would be a poor default.
+- Spoken text is added after text already in the draft.
+- An interruption, such as a call, ends listening normally and keeps the text. Going to the background stops listening at once; text already shown is kept, and words still being recognized are lost.
+- A changed audio route restarts the microphone with the new format. Recognition continues in the same sentence.
+- The speech model stays loaded between entries (about 120 MB, per upstream) and is released on a memory warning.
+- The real microphone, interruptions and route changes have not been run. They need a phone. Everything after the microphone is tested in the simulator with the real `bn` model and a synthetic voice.

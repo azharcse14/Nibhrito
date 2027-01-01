@@ -10,6 +10,11 @@ final class DiaryFlowTests: XCTestCase {
 
         let draft = app.descendants(matching: .any)["draft"].firstMatch
         XCTAssertTrue(draft.waitForExistence(timeout: 10))
+        // Without the voice files the microphone offers them, and typing still works.
+        app.buttons["mic"].tap()
+        XCTAssertTrue(app.buttons["download-asr-bn"].waitForExistence(timeout: 5))
+        attach(app, "voice files")
+        app.buttons["বন্ধ করুন"].tap()
         draft.tap()
         draft.typeText(text)
         app.buttons["save"].tap()

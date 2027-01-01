@@ -1,8 +1,10 @@
 import SwiftData
 import SwiftUI
+import VoiceCore
 
 struct TodayView: View {
     @Environment(DiaryStore.self) private var store
+    @Environment(VoiceSession.self) private var session
     @Query(sort: \Entry.createdAt, order: .reverse) private var entries: [Entry]
     @State private var mood: Mood?
     @State private var failed = false
@@ -10,24 +12,29 @@ struct TodayView: View {
 
     private var text: String { store.draft.trimmingCharacters(in: .whitespacesAndNewlines) }
 
+    private var listening: Bool { session.state == .listening }
+
     var body: some View {
         @Bindable var store = store
         NavigationStack {
             List {
+                Section { DictationButton() }
+                    .listRowBackground(Color.clear)
                 Section {
                     TextField("আজ কেমন কাটল?", text: $store.draft, axis: .vertical)
                         .lineLimit(5...)
                         .focused($writing)
+                        .disabled(listening)
                         .accessibilityIdentifier("draft")
                     MoodPicker(mood: $mood)
                     Button(action: save) {
                         Text("সংরক্ষণ করুন")
-                            .foregroundStyle(text.isEmpty ? Color.secondary : Color(.systemBackground))
+                            .foregroundStyle(text.isEmpty || listening ? Color.secondary : Color(.systemBackground))
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    .disabled(text.isEmpty)
+                    .disabled(text.isEmpty || listening)
                     .accessibilityIdentifier("save")
                 }
                 let today = entries.filter { Calendar.current.isDateInToday($0.createdAt) }
@@ -50,6 +57,7 @@ struct TodayView: View {
             store.draft = ""
             mood = nil
             writing = false
+            session.reset()
             try? store.persistDraft()
         } catch { failed = true }
     }

@@ -1,0 +1,73 @@
+import Foundation
+import Observation
+
+/// Drives one spoken entry. The reflecting and done states are entered from M4 on.
+@MainActor @Observable
+public final class VoiceSession {
+    public private(set) var state: VoiceSessionState = .idle
+    /// Listening was requested but the microphone is not live yet.
+    public private(set) var isPreparing = false
+
+    @ObservationIgnored private let speech: any SpeechEngine
+    @ObservationIgnored private var loaded: URL?
+    @ObservationIgnored private var task: Task<Void, Never>?
+
+    public init(speech: any SpeechEngine) { self.speech = speech }
+
+    /// `onText` receives everything heard so far, again and again, until listening ends.
+    public func start(model: URL, vad: URL, language: String, onText: @escaping @MainActor (String) -> Void) {
+        guard state != .listening else { return }
+        state = .listening
+        isPreparing = true
+        task = Task {
+            var heard = ""
+            do {
+                if loaded != model {
+                    try await speech.load(model: model, vad: vad, language: language)
+                    loaded = model
+                }
+                try Task.checkCancellation()
+                for try await event in speech.listen() {
+                    guard !Task.isCancelled else { return }
+                    isPreparing = false
+                    switch event {
+                    case .partial(let text), .final(let text): heard = text
+                    }
+                    if !heard.isEmpty { onText(heard) }
+                }
+                guard !Task.isCancelled else { return }
+                end(heard.isEmpty ? .idle : .transcribed)
+            } catch {
+                guard !Task.isCancelled else { return }
+                end(.failed((error as? SpeechEngineError ?? .audioUnavailable).rawValue))
+            }
+        }
+    }
+
+    /// Finishes the sentence and keeps the text.
+    public func stop() async {
+        guard state == .listening else { return }
+        if isPreparing { cancel() } else { await speech.stop() }
+    }
+
+    /// Ends at once. Text already passed to `onText` stays with the caller.
+    public func cancel() {
+        task?.cancel()
+        end(.idle)
+    }
+
+    public func reset() { if state != .listening { state = .idle } }
+
+    /// For memory warnings; the model is loaded again on the next start.
+    public func releaseMemory() async {
+        guard state != .listening else { return }
+        loaded = nil
+        await speech.unload()
+    }
+
+    private func end(_ state: VoiceSessionState) {
+        task = nil
+        isPreparing = false
+        self.state = state
+    }
+}

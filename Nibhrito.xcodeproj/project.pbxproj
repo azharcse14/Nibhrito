@@ -173,6 +173,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "নিভৃত";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "আপনার ডায়েরি লক রাখতে Face ID ব্যবহার হয়।";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "আপনার কথা লেখায় রূপ দিতে মাইক্রোফোন লাগে। অডিও ফোনের বাইরে যায় না।";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -195,6 +196,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "নিভৃত";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "আপনার ডায়েরি লক রাখতে Face ID ব্যবহার হয়।";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "আপনার কথা লেখায় রূপ দিতে মাইক্রোফোন লাগে। অডিও ফোনের বাইরে যায় না।";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

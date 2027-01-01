@@ -427,6 +427,23 @@
         }
       }
     },
+    "চালু না করলেও লিখে ডায়েরি রাখা যাবে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "চালু না করলেও লিখে ডায়েরি রাখা যাবে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can still write your diary by typing."
+          }
+        }
+      }
+    },
     "ডাউনলোড": {
       "extractionState": "manual",
       "localizations": {
@@ -614,6 +631,23 @@
         }
       }
     },
+    "পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read it, fix it if needed, then save."
+          }
+        }
+      }
+    },
     "পরে সেটিংস থেকেও ডাউনলোড করা যাবে।": {
       "extractionState": "manual",
       "localizations": {
@@ -644,6 +678,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ready"
+          }
+        }
+      }
+    },
+    "প্রস্তুত হচ্ছে…": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রস্তুত হচ্ছে…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting ready…"
           }
         }
       }
@@ -750,6 +801,108 @@
         }
       }
     },
+    "ফোনের সেটিংস খুলুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফোনের সেটিংস খুলুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open phone settings"
+          }
+        }
+      }
+    },
+    "বন্ধ করুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বন্ধ করুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "বলতে চাপুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বলতে চাপুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to speak"
+          }
+        }
+      }
+    },
+    "বলা থামান": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বলা থামান"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop speaking"
+          }
+        }
+      }
+    },
+    "বলা শুরু করুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বলা শুরু করুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start speaking"
+          }
+        }
+      }
+    },
+    "বলে লিখতে এই দুটি ফাইল লাগে। একবার ডাউনলোড হলে ইন্টারনেট ছাড়াই চলে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বলে লিখতে এই দুটি ফাইল লাগে। একবার ডাউনলোড হলে ইন্টারনেট ছাড়াই চলে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing by voice needs these two files. Once downloaded, it works without the internet."
+          }
+        }
+      }
+    },
     "বলে লেখা": {
       "extractionState": "manual",
       "localizations": {
@@ -835,6 +988,23 @@
         }
       }
     },
+    "ভয়েস ফাইল খোলা যায়নি। সেটিংস থেকে মুছে আবার ডাউনলোড করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ভয়েস ফাইল খোলা যায়নি। সেটিংস থেকে মুছে আবার ডাউনলোড করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The voice file could not be opened. Delete it in Settings and download it again."
+          }
+        }
+      }
+    },
     "মডেল": {
       "extractionState": "manual",
       "localizations": {
@@ -865,6 +1035,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete this model?"
+          }
+        }
+      }
+    },
+    "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone could not start. Please try again."
+          }
+        }
+      }
+    },
+    "মাইক্রোফোন বন্ধ আছে": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মাইক্রোফোন বন্ধ আছে"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone is off"
           }
         }
       }
@@ -1086,6 +1290,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download on Wi-Fi only"
+          }
+        }
+      }
+    },
+    "শুনছি…": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুনছি…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening…"
           }
         }
       }

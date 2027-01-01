@@ -35,6 +35,23 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার কথা লেখায় রূপ দিতে মাইক্রোফোন লাগে। অডিও ফোনের বাইরে যায় না।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone turns your speech into text. Audio never leaves the phone."
+          }
+        }
+      }
     }
   }
 }

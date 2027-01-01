@@ -73,6 +73,11 @@ public final class DownloadingModelStore: NSObject, ModelStore, @unchecked Senda
 
     public var availableBytes: Int64 { freeBytes(directory) }
 
+    /// Where the verified file is, or nil while it is missing or still arriving.
+    public func installedURL(_ id: String) -> URL? {
+        lock.withLock { if case .installed(let url) = states[id] { url } else { nil } }
+    }
+
     public func isSuitable(_ spec: ModelSpec) -> Bool { spec.fits(physicalMemory: physicalMemory) }
 
     /// Call from the app delegate; `completion` runs once all events are handled and files installed.

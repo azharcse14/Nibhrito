@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "asr-bn",
+      "type": "asr",
+      "title": "বাংলা ভয়েস",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/bn.tzf.gz",
+      "mirrorUrl": null,
+      "compressed": "gzip",
+      "sizeBytes": 35834382,
+      "unpackedBytes": 40115488,
+      "sha256": "acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791",
+      "minRamGB": 3,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "vad",
+      "type": "vad",
+      "title": "কথা শনাক্তকরণ",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/silero_vad.onnx.gz",
+      "mirrorUrl": null,
+      "compressed": "gzip",
+      "sizeBytes": 1936861,
+      "unpackedBytes": 2204103,
+      "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+      "minRamGB": 3,
+      "license": "MIT"
+    },
+    {
+      "id": "llm-mid",
+      "type": "llm",
+      "title": "Qwen 2.5 (1.5B)",
+      "url": "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+      "mirrorUrl": null,
+      "compressed": null,
+      "sizeBytes": 1597922856,
+      "unpackedBytes": null,
+      "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+      "minRamGB": 6,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "llm-best",
+      "type": "llm",
+      "title": "Gemma 4 E2B",
+      "url": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
+      "mirrorUrl": null,
+      "compressed": null,
+      "sizeBytes": 2481831936,
+      "unpackedBytes": null,
+      "sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
+      "minRamGB": 8,
+      "license": "Apache-2.0"
+    }
+  ]
+}

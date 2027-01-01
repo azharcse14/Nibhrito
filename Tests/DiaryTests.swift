@@ -105,6 +105,13 @@ import Testing
 @MainActor struct AppLockTests {
     let defaults = UserDefaults(suiteName: UUID().uuidString)!
 
+    init() { defaults.set(true, forKey: "setupDone") }
+
+    @Test func doesNotLockBeforeSetup() {
+        defaults.set(false, forKey: "setupDone")
+        #expect(!AppLock(defaults: defaults) { false }.isLocked)
+    }
+
     @Test func startsLockedAndUnlocksOnlyWithOwner() async {
         let denied = AppLock(defaults: defaults) { false }
         await denied.unlock()

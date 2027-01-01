@@ -1,10 +1,11 @@
 import SwiftData
 import SwiftUI
+import VoiceCore
 
 struct SettingsView: View {
     @Environment(DiaryStore.self) private var store
-    @Environment(AppLock.self) private var lock
     @Query private var entries: [Entry]
+    @AppStorage("wifiOnly") private var wifiOnly = true
     @State private var confirmingDelete = false
     @State private var failed = false
 
@@ -12,11 +13,17 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Toggle("অ্যাপ লক", isOn: Binding(
-                        get: { lock.isEnabled },
-                        set: { on in Task { await lock.setEnabled(on) } }))
+                    LockToggle()
                 } footer: {
                     Text("Face ID বা পাসকোড দিয়ে খুলবে। ১ মিনিট বাইরে থাকলে আবার লক হবে।")
+                }
+                Section {
+                    ForEach(DownloadingModelStore.app.catalog) { ModelRow(spec: $0, wifiOnly: wifiOnly) }
+                    Toggle("শুধু Wi-Fi দিয়ে ডাউনলোড", isOn: $wifiOnly)
+                } header: {
+                    Text("মডেল")
+                } footer: {
+                    FreeSpaceText()
                 }
                 Section {
                     let diary = DiaryExport(entries)

@@ -1,8 +1,10 @@
 import SwiftUI
 import UIKit
+import VoiceCore
 
 @main
 struct NibhritoApp: App {
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var store = DiaryStore()
     @State private var lock = AppLock()
 
@@ -13,6 +15,19 @@ struct NibhritoApp: App {
                 .environment(lock)
                 .tint(.brand)
         }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        _ = DownloadingModelStore.app  // reconnects to downloads that continued without us
+        return true
+    }
+
+    func application(_ application: UIApplication, handleEventsForBackgroundURLSession _: String,
+                     completionHandler: @escaping () -> Void) {
+        nonisolated(unsafe) let done = completionHandler  // the store calls it on the main queue
+        DownloadingModelStore.app.handleBackgroundEvents { done() }
     }
 }
 
@@ -28,12 +43,15 @@ extension Color {
 struct RootView: View {
     @Environment(DiaryStore.self) private var store
     @Environment(AppLock.self) private var lock
+    @AppStorage("setupDone") private var setupDone = false
     @State private var openFailed = false
 
     var body: some View {
         Group {
             if !lock.hasUnlocked {
                 Color(.systemBackground)
+            } else if !setupDone {
+                SetupView { setupDone = true }
             } else if let container = store.container {
                 TabView {
                     TodayView().tabItem { Label("আজ", systemImage: "square.and.pencil") }

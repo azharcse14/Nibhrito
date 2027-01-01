@@ -54,14 +54,14 @@ No file needs a login. All three large files returned partial content for range 
 1. **Increased memory limit on a free Apple team.** Apple's capability table lists only "Increased *Debugging* Memory Limit" (paid programs only), not the entitlement we use. Only a signed build can settle it. If signing fails, remove `CODE_SIGN_ENTITLEMENTS`; the LLM may then be killed for memory on some phones.
 2. **Network code in LiteRT-LM.** Its binary imports socket functions, and the package has a `ModelSync` downloader. We must not call `ModelSync`. Confirm with an App Privacy Report on a phone that no traffic occurs.
 3. **Bangla quality of both LLMs** is untested. Judge it in M4 on a phone.
+4. **Background download speed.** In the simulator a background session moved about 100 KB/s in total, while a default session fetched both speech files within seconds. Task priority made no difference. Apple's forum answers say background transfers are often slower and that the simulator is a poor place to test them, so this must be measured on a phone. At that rate the large model would take about 7 hours. If a phone is slow too, use a default session while the app is open and hand over to the background session when it leaves the screen.
 
 ## Deviations and choices
 
 - The repository held an unrelated Flutter demo. It was removed at the owner's request and remains in git history.
 - `VoiceCore` is one Swift module with four folders, not four modules. A module and a protocol both named `ModelStore` would clash.
 - Bangla is the project's development region from the start, since changing it later is awkward.
-- `Features/` and `Intents/` are added when they get their first file. Permission texts and the privacy manifest arrive with the features that need them.
-- Proposed for M2: add `unpackedBytes` to `models.json`. Section 4 asks for a free-space check on the unpacked size, but the schema has no field for it.
+- `Features/` and `Intents/` are added when they get their first file. Permission texts arrive with the features that need them.
 
 ### M1
 - **The diary is excluded from iCloud and computer backups.** The spec asks this only for models, but also says diary content never leaves the phone. The cost: a lost or replaced phone loses the diary unless the user exported it. Settings says so. To change it, remove `isExcludedFromBackup` in `DiaryStore.open()`.
@@ -72,3 +72,16 @@ No file needs a login. All three large files returned partial content for range 
 - "Delete everything" removes the rows, but SQLite may keep old bytes in its encrypted file until it reuses them.
 - The welcome screen comes with model setup in M2. The mic button comes in M3.
 - Contrast of system secondary and destructive text is not yet checked against WCAG AA. That is part of M6.
+
+### M2
+- `models.json` has an extra field, `unpackedBytes`. Section 4 asks for a free-space check on the unpacked size, and the schema had no field for it.
+- Installed files carry part of their hash in the name. When the manifest pins a new model version, the old file is removed at launch and the model shows as not installed.
+- `download` returns once the transfer has started. The outcome arrives through `state`. `ModelState.failed` carries a `ModelStoreError` code, which the app turns into text.
+- Stopping a download keeps its resume data. Changing the Wi-Fi setting starts over, because the system stores that choice in the resume data.
+- "Wi-Fi only" also blocks personal hotspots, since iOS counts them as expensive networks.
+- Speech files start first and get high priority, but they do not block the language model download. Strict ordering would need the app to be awake to start the second one.
+- No mirrors exist yet, so `mirrorUrl` is null everywhere. The fallback itself is tested.
+- A model that looks too large for the phone shows a warning but can still be downloaded, because the RAM limits are guesses.
+- The lock applies only after setup. Before that there is no diary, and the user has not chosen a lock.
+- Import accepts the exact file from the manifest URL, still compressed for the speech files.
+- The privacy manifest was added now, because disk space and UserDefaults need declared reasons.

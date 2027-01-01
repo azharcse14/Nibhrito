@@ -29,8 +29,10 @@ final class AppLock {
         defaults.register(defaults: ["lockEnabled": true])
         let enabled = defaults.bool(forKey: "lockEnabled")
         isEnabled = enabled
-        isLocked = enabled
-        hasUnlocked = !enabled
+        // Before setup there is no diary to protect, and the user has not chosen a lock yet.
+        let locks = enabled && defaults.bool(forKey: "setupDone")
+        isLocked = locks
+        hasUnlocked = !locks
     }
 
     func unlock() async {

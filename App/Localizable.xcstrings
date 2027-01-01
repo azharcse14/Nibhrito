@@ -155,6 +155,40 @@
         }
       }
     },
+    "আপনার কথা আর লেখা এই ফোনেই থাকে। কোনো অ্যাকাউন্ট নেই, কোনো সার্ভারে কিছু যায় না। ইন্টারনেট লাগে শুধু মডেল ডাউনলোডে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার কথা আর লেখা এই ফোনেই থাকে। কোনো অ্যাকাউন্ট নেই, কোনো সার্ভারে কিছু যায় না। ইন্টারনেট লাগে শুধু মডেল ডাউনলোডে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you say and write stays on this phone. There is no account, and nothing goes to a server. The internet is used only to download models."
+          }
+        }
+      }
+    },
+    "আপনার কথা ফোনেই লেখায় বদলায়।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার কথা ফোনেই লেখায় বদলায়।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your speech is turned into text on the phone."
+          }
+        }
+      }
+    },
     "আপনার ডায়েরি খুলুন": {
       "extractionState": "manual",
       "localizations": {
@@ -168,6 +202,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open your diary"
+          }
+        }
+      }
+    },
+    "আপনার লেখা থাকবে। মডেলটি পরে আবার ডাউনলোড করা যাবে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার লেখা থাকবে। মডেলটি পরে আবার ডাউনলোড করা যাবে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your entries stay. You can download the model again later."
           }
         }
       }
@@ -223,6 +274,23 @@
         }
       }
     },
+    "এই ফোনের মেমোরির জন্য বড় হতে পারে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই ফোনের মেমোরির জন্য বড় হতে পারে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May be too large for this phone's memory."
+          }
+        }
+      }
+    },
     "এক্সপোর্ট": {
       "extractionState": "manual",
       "localizations": {
@@ -236,6 +304,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export"
+          }
+        }
+      }
+    },
+    "এখন নয়": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এখন নয়"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
           }
         }
       }
@@ -274,6 +359,40 @@
         }
       }
     },
+    "এটি ছাড়াও ডায়েরি পুরোপুরি চলে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এটি ছাড়াও ডায়েরি পুরোপুরি চলে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The diary works fully without it."
+          }
+        }
+      }
+    },
+    "কথা শনাক্তকরণ": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কথা শনাক্তকরণ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech detection"
+          }
+        }
+      }
+    },
     "কিছু পাওয়া যায়নি": {
       "extractionState": "manual",
       "localizations": {
@@ -287,6 +406,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing found"
+          }
+        }
+      }
+    },
+    "কোনোটি নয়": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোনোটি নয়"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "ডাউনলোড": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "ডাউনলোড করুন (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড করুন (%@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download (%@)"
+          }
+        }
+      }
+    },
+    "ডাউনলোড মাঝপথে থেমে গেছে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড মাঝপথে থেমে গেছে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download was interrupted."
+          }
+        }
+      }
+    },
+    "ডাউনলোড শুরু হয়নি": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড শুরু হয়নি"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download did not start"
+          }
+        }
+      }
+    },
+    "ডাউনলোড হচ্ছে": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড হচ্ছে"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading"
+          }
+        }
+      }
+    },
+    "ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download failed. Check the internet and try again."
           }
         }
       }
@@ -325,6 +563,23 @@
         }
       }
     },
+    "থামান": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "থামান"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
     "দিনলিপি": {
       "extractionState": "manual",
       "localizations": {
@@ -359,6 +614,91 @@
         }
       }
     },
+    "পরে সেটিংস থেকেও ডাউনলোড করা যাবে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পরে সেটিংস থেকেও ডাউনলোড করা যাবে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can also download later from Settings."
+          }
+        }
+      }
+    },
+    "প্রস্তুত": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রস্তুত"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        }
+      }
+    },
+    "ফাইল থেকে নিন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফাইল থেকে নিন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import file"
+          }
+        }
+      }
+    },
+    "ফাইলটি রাখা যায়নি।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফাইলটি রাখা যায়নি।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be stored."
+          }
+        }
+      }
+    },
+    "ফাইলটি সঠিক নয়, তাই রাখা হয়নি।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফাইলটি সঠিক নয়, তাই রাখা হয়নি।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not the right file, so it was not kept."
+          }
+        }
+      }
+    },
     "ফোন আনলক করে আবার চেষ্টা করুন। আপনার লেখা মুছে যায়নি।": {
       "extractionState": "manual",
       "localizations": {
@@ -372,6 +712,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlock the phone and try again. Your entries are not lost."
+          }
+        }
+      }
+    },
+    "ফোনে খালি জায়গা: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফোনে খালি জায়গা: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space: %@"
+          }
+        }
+      }
+    },
+    "ফোনে যথেষ্ট জায়গা নেই।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফোনে যথেষ্ট জায়গা নেই।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough space on this phone."
+          }
+        }
+      }
+    },
+    "বলে লেখা": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বলে লেখা"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing by voice"
+          }
+        }
+      }
+    },
+    "বাংলা ভয়েস": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বাংলা ভয়েস"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bangla voice"
           }
         }
       }
@@ -423,6 +831,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sad"
+          }
+        }
+      }
+    },
+    "মডেল": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মডেল"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Models"
+          }
+        }
+      }
+    },
+    "মডেলটি মুছবেন?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মডেলটি মুছবেন?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this model?"
+          }
+        }
+      }
+    },
+    "মুছুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মুছুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
           }
         }
       }
@@ -491,6 +950,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not delete"
+          }
+        }
+      }
+    },
+    "যাচাই হচ্ছে": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যাচাই হচ্ছে"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking"
           }
         }
       }
@@ -593,6 +1069,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calm"
+          }
+        }
+      }
+    },
+    "শুধু Wi-Fi দিয়ে ডাউনলোড": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুধু Wi-Fi দিয়ে ডাউনলোড"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download on Wi-Fi only"
           }
         }
       }
@@ -750,6 +1243,23 @@
         }
       }
     },
+    "সহায়ক মডেল": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সহায়ক মডেল"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language model"
+          }
+        }
+      }
+    },
     "সাধারণ": {
       "extractionState": "manual",
       "localizations": {
@@ -763,6 +1273,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neutral"
+          }
+        }
+      }
+    },
+    "সারাংশ ও প্রশ্ন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সারাংশ ও প্রশ্ন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summaries and questions"
           }
         }
       }

@@ -4,7 +4,7 @@ final class DiaryFlowTests: XCTestCase {
     @MainActor func testWriteRelaunchFindDelete() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(bn)", "-AppleLocale", "bn_BD", "-lockEnabled", "NO"]
+        app.launchArguments = ["-AppleLanguages", "(bn)", "-AppleLocale", "bn_BD", "-lockEnabled", "NO", "-setupDone", "YES"]
         app.launch()
         let text = "entry \(UUID().uuidString.prefix(8))"
 
@@ -41,11 +41,33 @@ final class DiaryFlowTests: XCTestCase {
 
     @MainActor func testLockedLaunchHidesDiary() {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-lockEnabled", "YES"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-lockEnabled", "YES", "-setupDone", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["Open diary"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.tabBars.firstMatch.exists)
         attach(app, "locked")
+    }
+
+    /// Downloads from the real server and kills the app midway. Run with TEST_RUNNER_NETWORK=1.
+    @MainActor func testSetupDownloadSurvivesKill() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["NETWORK"] == "1")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(bn)", "-AppleLocale", "bn_BD", "-lockEnabled", "NO", "-wifiOnly", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10), "needs a fresh install")
+        attach(app, "setup")
+        // The simulator reports the Mac's memory, so a multi-gigabyte model is preselected.
+        app.buttons["কোনোটি নয়"].tap()
+        app.buttons["start"].tap()
+        XCTAssertTrue(app.tabBars.buttons["সেটিংস"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons["সেটিংস"].tap()
+        attach(app, "downloading")
+        // Only the 2 MB file: simulator background downloads crawl at about 100 KB/s.
+        XCTAssertTrue(app.descendants(matching: .any)["installed-vad"].firstMatch.waitForExistence(timeout: 180))
+        attach(app, "models")
     }
 
     @MainActor private func attach(_ app: XCUIApplication, _ name: String) {

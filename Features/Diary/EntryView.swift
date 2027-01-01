@@ -19,6 +19,7 @@ struct EntryView: View {
                         Text("সম্পাদিত: \(editedAt.formatted(date: .abbreviated, time: .shortened))")
                     }
                 }
+                ReflectionSection(entry: entry)
                 if let mood = entry.mood { Label(mood.title, systemImage: mood.symbol) }
                 Section {
                     Button("লেখাটি মুছুন", role: .destructive) { confirmingDelete = true }

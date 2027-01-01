@@ -2,7 +2,7 @@
 
 A private voice diary for iPhone. Speech recognition and the language model run on the phone; diary content never leaves it.
 
-Status: M3 (typed and spoken diary, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
+Status: M4 (typed and spoken diary, summary and question, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
 
 ## Build
 
@@ -32,6 +32,8 @@ python3 tools/check_strings.py   # find Bangla text missing from the String Cata
 ```
 
 The live recognition test needs a folder with `bn.tzf`, `silero_vad.onnx` and `speech.wav`. Pass it as `TEST_RUNNER_ASR_DIR`.
+
+The real language model test needs `TEST_RUNNER_LLM_PATH` set to a `.litertlm` file.
 
 The setup download test uses the real network and needs a fresh install. Enable it with `TEST_RUNNER_NETWORK=1`.
 

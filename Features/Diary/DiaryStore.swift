@@ -44,14 +44,36 @@ final class DiaryStore {
         container = opened
     }
 
-    func add(_ text: String, mood: Mood?) throws {
+    @discardableResult func add(_ text: String, mood: Mood?) throws -> Entry {
         let context = try context
-        context.insert(Entry(transcript: text, mood: mood))
+        let entry = Entry(transcript: text, mood: mood)
+        context.insert(entry)
         try commit(context)
+        return entry
+    }
+
+    /// Adds the answer to the reflective question below what is already there.
+    func append(_ text: String, to entry: Entry) throws {
+        entry.transcript += "\n\n" + text
+        entry.editedAt = .now
+        try commit(try context)
+    }
+
+    func reflect(_ reflection: Reflection, on entry: Entry) throws {
+        entry.summary = reflection.summary
+        entry.question = reflection.question
+        entry.tags = reflection.tags
+        try commit(try context)
     }
 
     func update(_ entry: Entry, text: String, mood: Mood?) throws {
         guard text != entry.transcript || mood != entry.mood else { return }
+        if text != entry.transcript {
+            // They described the old text.
+            entry.summary = nil
+            entry.question = nil
+            entry.tags = []
+        }
         entry.transcript = text
         entry.mood = mood
         entry.editedAt = .now

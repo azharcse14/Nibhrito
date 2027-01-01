@@ -5,8 +5,13 @@ import VoiceCore
 struct TodayView: View {
     @Environment(DiaryStore.self) private var store
     @Environment(VoiceSession.self) private var session
+    @Environment(Reflector.self) private var reflector
     @Query(sort: \Entry.createdAt, order: .reverse) private var entries: [Entry]
     @State private var mood: Mood?
+    /// The entry saved last, whose summary and question are on screen.
+    @State private var latest: Entry?
+    /// Set while the draft is an answer to that entry's question.
+    @State private var answering: Entry?
     @State private var failed = false
     @FocusState private var writing: Bool
 
@@ -20,13 +25,23 @@ struct TodayView: View {
             List {
                 Section { DictationButton() }
                     .listRowBackground(Color.clear)
+                if let latest, latest.modelContext != nil, answering == nil {
+                    ReflectionSection(entry: latest) { answering = latest }
+                }
                 Section {
+                    if let question = answering?.question {
+                        Text(question).font(.headline)
+                    }
                     TextField("আজ কেমন কাটল?", text: $store.draft, axis: .vertical)
                         .lineLimit(5...)
                         .focused($writing)
                         .disabled(listening)
                         .accessibilityIdentifier("draft")
-                    MoodPicker(mood: $mood)
+                    if answering == nil {
+                        MoodPicker(mood: $mood)
+                    } else {
+                        Button("উত্তর না দিয়ে ফিরুন") { answering = nil }.disabled(listening)
+                    }
                     Button(action: save) {
                         Text("সংরক্ষণ করুন")
                             .foregroundStyle(text.isEmpty || listening ? Color.secondary : Color(.systemBackground))
@@ -53,11 +68,20 @@ struct TodayView: View {
 
     private func save() {
         do {
-            try store.add(text, mood: mood)
+            var added: Entry?
+            if let answering, answering.modelContext != nil {
+                try store.append(text, to: answering)
+            } else {
+                added = try store.add(text, mood: mood)
+                latest = added
+            }
+            answering = nil
             store.draft = ""
             mood = nil
             writing = false
             session.reset()
+            // The entry is on disk by now, so nothing below can lose it.
+            if let added { reflector.reflect(on: added, in: store, session: session) }
             try? store.persistDraft()
         } catch { failed = true }
     }

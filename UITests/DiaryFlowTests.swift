@@ -8,6 +8,8 @@ final class DiaryFlowTests: XCTestCase {
         app.launch()
         let text = "entry \(UUID().uuidString.prefix(8))"
 
+        let row = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH 'because'", text)).firstMatch
+
         let draft = app.descendants(matching: .any)["draft"].firstMatch
         XCTAssertTrue(draft.waitForExistence(timeout: 10))
         // Without the voice files the microphone offers them, and typing still works.
@@ -18,13 +20,20 @@ final class DiaryFlowTests: XCTestCase {
         draft.tap()
         draft.typeText(text)
         app.buttons["save"].tap()
-        XCTAssertTrue(app.staticTexts[text].waitForExistence(timeout: 5))
+        // No language model here, so a bundled question follows, and its answer joins the entry.
+        XCTAssertTrue(app.staticTexts["question"].waitForExistence(timeout: 10))
+        attach(app, "question")
+        app.buttons["answer"].tap()
+        draft.tap()
+        draft.typeText("because")
+        app.buttons["save"].tap()
+        app.swipeUp()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
         attach(app, "today")
 
         app.terminate()
         app.launch()
         app.tabBars.buttons["দিনলিপি"].tap()
-        let row = app.staticTexts[text]
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         attach(app, "timeline")
 
@@ -42,6 +51,16 @@ final class DiaryFlowTests: XCTestCase {
 
         app.tabBars.buttons["সেটিংস"].tap()
         attach(app, "settings")
+
+        // Distress: the entry is saved, and support replaces the question.
+        app.tabBars.buttons["আজ"].tap()
+        app.swipeDown()
+        draft.tap()
+        draft.typeText("ar bachte chai na")
+        app.buttons["save"].tap()
+        XCTAssertTrue(app.staticTexts["support"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["question"].exists)
+        attach(app, "support")
     }
 
     @MainActor func testLockedLaunchHidesDiary() {

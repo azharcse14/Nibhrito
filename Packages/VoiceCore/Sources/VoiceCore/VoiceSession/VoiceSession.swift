@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Drives one spoken entry. The reflecting and done states are entered from M4 on.
+/// Drives one entry: idle -> listening -> transcribed -> reflecting -> done.
 @MainActor @Observable
 public final class VoiceSession {
     public private(set) var state: VoiceSessionState = .idle
@@ -17,6 +17,7 @@ public final class VoiceSession {
     /// `onText` receives everything heard so far, again and again, until listening ends.
     public func start(model: URL, vad: URL, language: String, onText: @escaping @MainActor (String) -> Void) {
         guard state != .listening else { return }
+        task?.cancel()  // speaking again matters more than a reflection still being written
         state = .listening
         isPreparing = true
         task = Task {
@@ -48,6 +49,18 @@ public final class VoiceSession {
     public func stop() async {
         guard state == .listening else { return }
         if isPreparing { cancel() } else { await speech.stop() }
+    }
+
+    /// Runs the work that follows saving. Anything newer replaces it.
+    public func reflect(_ work: @escaping @MainActor () async -> Void) {
+        guard state != .listening else { return }
+        task?.cancel()
+        state = .reflecting
+        task = Task {
+            await work()
+            guard !Task.isCancelled else { return }
+            end(.done)
+        }
     }
 
     /// Ends at once. Text already passed to `onText` stays with the caller.

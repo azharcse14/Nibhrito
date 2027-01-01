@@ -161,4 +161,20 @@ private actor FakeSpeech: SpeechEngine {
         for _ in 0..<50 { await Task.yield() }
         #expect(text.isEmpty && session.state == .idle)
     }
+
+    @Test func reflectionEndsInDoneAndCanBeCancelled() async {
+        let session = VoiceSession(speech: FakeSpeech())
+        session.reflect {}
+        #expect(session.state == .reflecting)
+        await wait { session.state == .done }
+        var cancelled = false
+        session.reflect {
+            try? await Task.sleep(for: .seconds(60))
+            cancelled = Task.isCancelled
+        }
+        await Task.yield()
+        session.cancel()
+        await wait { cancelled }
+        #expect(session.state == .idle)
+    }
 }

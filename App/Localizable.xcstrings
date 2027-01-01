@@ -87,6 +87,23 @@
         }
       }
     },
+    "আগামীকালের কোন জিনিসটার জন্য অপেক্ষা করছেন?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আগামীকালের কোন জিনিসটার জন্য অপেক্ষা করছেন?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you looking forward to tomorrow?"
+          }
+        }
+      }
+    },
     "আজ": {
       "extractionState": "manual",
       "localizations": {
@@ -104,6 +121,108 @@
         }
       }
     },
+    "আজ কখন সবচেয়ে শান্ত ছিলেন?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কখন সবচেয়ে শান্ত ছিলেন?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When were you calmest today?"
+          }
+        }
+      }
+    },
+    "আজ কার কথা সবচেয়ে বেশি মনে পড়েছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কার কথা সবচেয়ে বেশি মনে পড়েছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who did you think of most today?"
+          }
+        }
+      }
+    },
+    "আজ কার সঙ্গে কথা বলে ভালো লেগেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কার সঙ্গে কথা বলে ভালো লেগেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who was it good to talk to today?"
+          }
+        }
+      }
+    },
+    "আজ কিসের জন্য কৃতজ্ঞ লাগছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কিসের জন্য কৃতজ্ঞ লাগছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you grateful for today?"
+          }
+        }
+      }
+    },
+    "আজ কী আপনাকে অবাক করেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কী আপনাকে অবাক করেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What surprised you today?"
+          }
+        }
+      }
+    },
+    "আজ কী আপনার শক্তি কমিয়ে দিয়েছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কী আপনার শক্তি কমিয়ে দিয়েছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What drained your energy today?"
+          }
+        }
+      }
+    },
     "আজ কেমন কাটল?": {
       "extractionState": "manual",
       "localizations": {
@@ -117,6 +236,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "How was today?"
+          }
+        }
+      }
+    },
+    "আজ কোন কাজটা আপনাকে একটু হালকা করেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কোন কাজটা আপনাকে একটু হালকা করেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What made you feel a little lighter today?"
+          }
+        }
+      }
+    },
+    "আজ কোন জিনিসটা যেমন ভেবেছিলেন তেমন হয়নি?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কোন জিনিসটা যেমন ভেবেছিলেন তেমন হয়নি?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did not go the way you expected today?"
+          }
+        }
+      }
+    },
+    "আজ কোন শব্দ, গন্ধ বা দৃশ্য মনে গেঁথে আছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কোন শব্দ, গন্ধ বা দৃশ্য মনে গেঁথে আছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which sound, smell or sight from today stays with you?"
+          }
+        }
+      }
+    },
+    "আজ কোন সিদ্ধান্তটা নিতে সময় লেগেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ কোন সিদ্ধান্তটা নিতে সময় লেগেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which decision took you time today?"
+          }
+        }
+      }
+    },
+    "আজ নিজের কোন দিকটা ভালো লেগেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ নিজের কোন দিকটা ভালো লেগেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did you like about yourself today?"
+          }
+        }
+      }
+    },
+    "আজকের কোন মুহূর্তটা মনে রাখতে চান?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজকের কোন মুহূর্তটা মনে রাখতে চান?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which moment of today do you want to remember?"
+          }
+        }
+      }
+    },
+    "আজকের দিনটা আবার পেলে কী একই রাখতেন?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজকের দিনটা আবার পেলে কী একই রাখতেন?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you could have today again, what would you keep the same?"
+          }
+        }
+      }
+    },
+    "আজকের দিনটা এক শব্দে কেমন ছিল, আর কেন?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজকের দিনটা এক শব্দে কেমন ছিল, আর কেন?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How was today in one word, and why?"
           }
         }
       }
@@ -240,6 +495,40 @@
         }
       }
     },
+    "আপনার লেখাটি পড়ছি…": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার লেখাটি পড়ছি…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading your entry…"
+          }
+        }
+      }
+    },
+    "আপনি যা লিখেছেন, তা খুব কষ্টের। এখন একা থাকবেন না। বিশ্বাস করেন এমন কাউকে ফোন করুন, বা কাছের জরুরি সেবায় যোগাযোগ করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি যা লিখেছেন, তা খুব কষ্টের। এখন একা থাকবেন না। বিশ্বাস করেন এমন কাউকে ফোন করুন, বা কাছের জরুরি সেবায় যোগাযোগ করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you wrote sounds very painful. Please do not stay alone right now. Call someone you trust, or contact your nearest emergency service."
+          }
+        }
+      }
+    },
     "আবার চেষ্টা করুন": {
       "extractionState": "manual",
       "localizations": {
@@ -253,6 +542,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        }
+      }
+    },
+    "উত্তর দিন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তর দিন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "উত্তর না দিয়ে ফিরুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তর না দিয়ে ফিরুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back without answering"
           }
         }
       }
@@ -291,6 +614,57 @@
         }
       }
     },
+    "এই মুহূর্তে আপনার শরীর কেমন লাগছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই মুহূর্তে আপনার শরীর কেমন লাগছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How does your body feel right now?"
+          }
+        }
+      }
+    },
+    "এই লেখাটা পড়লে এক বছর পরে কী মনে হবে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই লেখাটা পড়লে এক বছর পরে কী মনে হবে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What will you think when you read this a year from now?"
+          }
+        }
+      }
+    },
+    "একটি প্রশ্ন নিন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একটি প্রশ্ন নিন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a question"
+          }
+        }
+      }
+    },
     "এক্সপোর্ট": {
       "extractionState": "manual",
       "localizations": {
@@ -304,6 +678,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export"
+          }
+        }
+      }
+    },
+    "এখন আপনার সবচেয়ে বেশি কী দরকার?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এখন আপনার সবচেয়ে বেশি কী দরকার?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you need most right now?"
           }
         }
       }
@@ -406,6 +797,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing found"
+          }
+        }
+      }
+    },
+    "কোন কথাটা আজ বলতে চেয়েও বলা হয়নি?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোন কথাটা আজ বলতে চেয়েও বলা হয়নি?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did you want to say today but did not?"
+          }
+        }
+      }
+    },
+    "কোন চিন্তাটা আজ বারবার ফিরে এসেছে?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোন চিন্তাটা আজ বারবার ফিরে এসেছে?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which thought kept coming back today?"
           }
         }
       }

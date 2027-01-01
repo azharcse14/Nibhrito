@@ -53,7 +53,7 @@ No file needs a login. All three large files returned partial content for range 
 
 1. **Increased memory limit on a free Apple team.** Apple's capability table lists only "Increased *Debugging* Memory Limit" (paid programs only), not the entitlement we use. Only a signed build can settle it. If signing fails, remove `CODE_SIGN_ENTITLEMENTS`; the LLM may then be killed for memory on some phones.
 2. **Network code in LiteRT-LM.** Its binary imports socket functions, and the package has a `ModelSync` downloader. We must not call `ModelSync`. Confirm with an App Privacy Report on a phone that no traffic occurs.
-3. **Bangla quality of both LLMs** is untested. Judge it in M4 on a phone.
+3. **Qwen 2.5 1.5B may not be good enough for Bangla.** See M4. Decide whether to keep offering it.
 4. **Background download speed.** In the simulator a background session moved about 100 KB/s in total, while a default session fetched both speech files within seconds. Task priority made no difference. Apple's forum answers say background transfers are often slower and that the simulator is a poor place to test them, so this must be measured on a phone. At that rate the large model would take about 7 hours. If a phone is slow too, use a default session while the app is open and hand over to the background session when it leaves the screen.
 
 ## Deviations and choices
@@ -94,3 +94,16 @@ No file needs a login. All three large files returned partial content for range 
 - A changed audio route restarts the microphone with the new format. Recognition continues in the same sentence.
 - The speech model stays loaded between entries (about 120 MB, per upstream) and is released on a memory warning.
 - The real microphone, interruptions and route changes have not been run. They need a phone. Everything after the microphone is tested in the simulator with the real `bn` model and a synthetic voice.
+
+### M4
+- **Real models were run** in the simulator on a Mac, with the exact prompt from the spec:
+  - Gemma 4 E2B gave valid JSON, faithful summaries and sensible questions for three of three short entries, in 2 to 3 seconds each.
+  - Qwen 2.5 1.5B copied the prompt's placeholders once, repeated the summary as the question once, and returned no JSON once. The parser now rejects all three, so most Qwen users would see a bundled question instead.
+  - Speed and memory on a phone are unknown.
+- Each request gets a random seed. LiteRT-LM's default seed is fixed, so the retry would have repeated the same broken reply.
+- Very long entries are cut to their first and last 1200 characters for the model. The entry itself is never cut.
+- Leaving the app or a memory warning stops the reflection. The entry then offers a button to get a question.
+- Editing an entry's text removes its summary, question and tags, because they described the old text. Answering the question does not.
+- The distress check also decides what to show when an old entry is opened. Nothing about it is stored.
+- **Distress phrases need a professional's review before release.** The list over-matches on purpose, but it cannot catch indirect wording or words the speech model misheard.
+- **Release blocker:** `SupportContact.verified` in `ReflectionSection.swift` is empty. The owner must add a verified local number.

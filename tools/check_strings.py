@@ -5,9 +5,13 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 keys = set(json.loads((root / "App/Localizable.xcstrings").read_text())["strings"])
 missing = set()
+# Not interface text: a phrase list and the model's instructions.
+skip = {"DistressCheck.swift"}
 for file in [*root.glob("App/*.swift"), *root.glob("Features/**/*.swift")]:
+    if file.name in skip:
+        continue
     for line in file.read_text().splitlines():
-        if line.strip().startswith("//"):
+        if line.strip().startswith(("//", '{"summary"')) or '.contains("' in line:
             continue
         # Innermost parentheses first, until every \(...) has become a placeholder.
         while (flat := re.sub(r"(?<!\\)\([^()]*\)", "", line) if r"\(" in line else line) != line and re.search(r"\\\([^()]*\(", line):

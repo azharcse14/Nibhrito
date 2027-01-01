@@ -495,6 +495,23 @@
         }
       }
     },
+    "আপনার লেখাগুলো পড়ছি…": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার লেখাগুলো পড়ছি…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading your entries…"
+          }
+        }
+      }
+    },
     "আপনার লেখাটি পড়ছি…": {
       "extractionState": "manual",
       "localizations": {
@@ -546,6 +563,23 @@
         }
       }
     },
+    "উত্তর": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তর"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
     "উত্তর দিন": {
       "extractionState": "manual",
       "localizations": {
@@ -580,6 +614,23 @@
         }
       }
     },
+    "উত্তরে ভুল থাকতে পারে। নিচের লেখাগুলো মিলিয়ে দেখুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উত্তরে ভুল থাকতে পারে। নিচের লেখাগুলো মিলিয়ে দেখুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer may be wrong. Check it against the entries below."
+          }
+        }
+      }
+    },
     "উদ্বিগ্ন": {
       "extractionState": "manual",
       "localizations": {
@@ -593,6 +644,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anxious"
+          }
+        }
+      }
+    },
+    "এ বিষয়ে কোনো লেখা পাইনি।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এ বিষয়ে কোনো লেখা পাইনি।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I found no entries about this."
           }
         }
       }
@@ -852,6 +920,23 @@
         }
       }
     },
+    "গত মাসে চাকরি নিয়ে কী বলেছিলাম?": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গত মাসে চাকরি নিয়ে কী বলেছিলাম?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গত মাসে চাকরি নিয়ে কী বলেছিলাম?"
+          }
+        }
+      }
+    },
     "চালু না করলেও লিখে ডায়েরি রাখা যাবে।": {
       "extractionState": "manual",
       "localizations": {
@@ -865,6 +950,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can still write your diary by typing."
+          }
+        }
+      }
+    },
+    "জিজ্ঞাসা": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জিজ্ঞাসা"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "জিজ্ঞেস করুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জিজ্ঞেস করুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
           }
         }
       }
@@ -1052,6 +1171,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nibhrito is not a substitute for professional mental health care."
+          }
+        }
+      }
+    },
+    "পড়ে দেখুন, তারপর জিজ্ঞেস করুন।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পড়ে দেখুন, তারপর জিজ্ঞেস করুন।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read it, then ask."
           }
         }
       }
@@ -1596,6 +1732,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking"
+          }
+        }
+      }
+    },
+    "যেসব লেখা পাওয়া গেছে": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যেসব লেখা পাওয়া গেছে"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entries found"
           }
         }
       }

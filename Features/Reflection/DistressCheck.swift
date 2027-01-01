@@ -12,18 +12,7 @@ enum DistressCheck {
         return phrases.contains { text.utf8.contains($0.utf8) } || patterns.contains { text.contains($0) }
     }
 
-    /// One Unicode form, lower case, single spaces, no punctuation or joiners.
-    private static func normalize(_ text: String) -> String {
-        let scalars = text.precomposedStringWithCanonicalMapping.lowercased().unicodeScalars.compactMap { scalar -> Character? in
-            switch scalar {
-            case "\u{200C}", "\u{200D}", "'", "’": nil
-            case _ where CharacterSet.alphanumerics.contains(scalar) || scalar.properties.generalCategory == .nonspacingMark
-                || scalar.properties.generalCategory == .spacingMark: Character(scalar)
-            default: " "
-            }
-        }
-        return String(scalars).split(separator: " ").joined(separator: " ")
-    }
+    private static func normalize(_ text: String) -> String { BanglaText.words(text).joined(separator: " ") }
 
     private static let phrases = [
         // Suicide

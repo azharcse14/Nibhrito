@@ -5,8 +5,8 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 keys = set(json.loads((root / "App/Localizable.xcstrings").read_text())["strings"])
 missing = set()
-# Not interface text: a phrase list and the model's instructions.
-skip = {"DistressCheck.swift"}
+# Not interface text: word lists and the model's instructions.
+skip = {"DistressCheck.swift", "BanglaText.swift", "DiaryQuestion.swift", "Asker.swift"}
 for file in [*root.glob("App/*.swift"), *root.glob("Features/**/*.swift")]:
     if file.name in skip:
         continue

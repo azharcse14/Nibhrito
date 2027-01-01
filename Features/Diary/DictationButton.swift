@@ -4,7 +4,9 @@ import VoiceCore
 
 /// The microphone button, with everything that can stand in its way.
 struct DictationButton: View {
-    @Environment(DiaryStore.self) private var store
+    @Binding var text: String
+    /// Shown once the spoken text is complete.
+    let ready: LocalizedStringKey
     @Environment(VoiceSession.self) private var session
     @Environment(\.openURL) private var openURL
     @AppStorage("wifiOnly") private var wifiOnly = true
@@ -43,7 +45,7 @@ struct DictationButton: View {
         switch session.state {
         case .listening where session.isPreparing: Text("প্রস্তুত হচ্ছে…")
         case .listening: Text("শুনছি…")
-        case .transcribed: Text("পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।")
+        case .transcribed where !text.isEmpty: Text(ready)
         case .failed(let reason):
             switch SpeechEngineError(rawValue: reason) {
             case .modelUnreadable: Text("ভয়েস ফাইল খোলা যায়নি। সেটিংস থেকে মুছে আবার ডাউনলোড করুন।")
@@ -86,9 +88,9 @@ struct DictationButton: View {
                 return
             }
             // Spoken words go after whatever is already there.
-            let before = store.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            let before = text.trimmingCharacters(in: .whitespacesAndNewlines)
             session.start(model: model, vad: vad, language: "bn") {
-                store.draft = before.isEmpty ? $0 : before + " " + $0
+                text = before.isEmpty ? $0 : before + " " + $0
             }
         }
     }

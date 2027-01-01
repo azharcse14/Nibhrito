@@ -7,16 +7,26 @@ struct NibhritoApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var store = DiaryStore()
     @State private var lock = AppLock()
-    @State private var reflector = Reflector()
+    private let model: LanguageModel
+    @State private var reflector: Reflector
+    @State private var asker: Asker
     @State private var session = VoiceSession(speech: TinyASRSpeechEngine())
+
+    init() {
+        let model = LanguageModel()
+        self.model = model
+        _reflector = State(initialValue: Reflector(model: model))
+        _asker = State(initialValue: Asker(model: model))
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(model: model)
                 .environment(store)
                 .environment(lock)
                 .environment(session)
                 .environment(reflector)
+                .environment(asker)
                 .tint(.brand)
         }
     }
@@ -45,10 +55,14 @@ extension Color {
 }
 
 struct RootView: View {
+    private enum Tab { case today, timeline, ask, settings }
+
     @Environment(DiaryStore.self) private var store
     @Environment(AppLock.self) private var lock
     @Environment(VoiceSession.self) private var session
-    @Environment(Reflector.self) private var reflector
+    @Environment(Asker.self) private var asker
+    let model: LanguageModel
+    @State private var tab = Tab.today
     @AppStorage("setupDone") private var setupDone = false
     @State private var openFailed = false
 
@@ -59,12 +73,15 @@ struct RootView: View {
             } else if !setupDone {
                 SetupView { setupDone = true }
             } else if let container = store.container {
-                TabView {
-                    TodayView().tabItem { Label("আজ", systemImage: "square.and.pencil") }
-                    DiaryTimelineView().tabItem { Label("দিনলিপি", systemImage: "book") }
-                    SettingsView().tabItem { Label("সেটিংস", systemImage: "gearshape") }
+                TabView(selection: $tab) {
+                    TodayView().tabItem { Label("আজ", systemImage: "square.and.pencil") }.tag(Tab.today)
+                    DiaryTimelineView().tabItem { Label("দিনলিপি", systemImage: "book") }.tag(Tab.timeline)
+                    AskView().tabItem { Label("জিজ্ঞাসা", systemImage: "bubble.left.and.text.bubble.right") }.tag(Tab.ask)
+                    SettingsView().tabItem { Label("সেটিংস", systemImage: "gearshape") }.tag(Tab.settings)
                 }
                 .modelContainer(container)
+                // The microphone must not stay on behind another screen.
+                .onChange(of: tab) { Task { await session.stop() } }
             } else if openFailed {
                 ContentUnavailableView {
                     Label("ডায়েরি খোলা যায়নি", systemImage: "lock.iphone")
@@ -84,14 +101,16 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
             lock.didEnterBackground()
             session.cancel()  // what was heard so far is already in the draft
-            Task { await reflector.releaseMemory() }  // iOS forbids GPU work in the background
+            asker.stop()
+            Task { await model.release() }  // iOS forbids GPU work in the background
             try? store.persistDraft()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
             if session.state == .reflecting { session.cancel() }
+            asker.stop()
             Task {
                 await session.releaseMemory()
-                await reflector.releaseMemory()
+                await model.release()
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification)) { _ in

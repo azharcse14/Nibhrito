@@ -52,6 +52,26 @@ final class DiaryFlowTests: XCTestCase {
         app.tabBars.buttons["সেটিংস"].tap()
         attach(app, "settings")
 
+        app.tabBars.buttons["আজ"].tap()
+        draft.tap()
+        draft.typeText("my umbrella broke")
+        app.buttons["save"].tap()
+        XCTAssertTrue(app.staticTexts["question"].waitForExistence(timeout: 10))
+
+        // Ask: no language model, so the matching entry itself is the answer.
+        app.tabBars.buttons["জিজ্ঞাসা"].tap()
+        let field = app.descendants(matching: .any)["ask-field"].firstMatch
+        field.tap()
+        field.typeText("zebra")
+        app.buttons["ask"].tap()
+        XCTAssertTrue(app.staticTexts["not-found"].waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(" umbrella ")  // the cursor may be at either end
+        app.buttons["ask"].tap()
+        XCTAssertTrue(app.staticTexts["my umbrella broke"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["not-found"].exists)
+        attach(app, "ask")
+
         // Distress: the entry is saved, and support replaces the question.
         app.tabBars.buttons["আজ"].tap()
         app.swipeDown()

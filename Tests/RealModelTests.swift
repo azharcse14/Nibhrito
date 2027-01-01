@@ -39,3 +39,25 @@ func realModelReflects() async throws {
     #expect(valid > 0)
     await engine.unload()
 }
+
+@MainActor @Test(.enabled(if: ProcessInfo.processInfo.environment["LLM_PATH"] != nil), .timeLimit(.minutes(5)))
+func realModelAnswers() async throws {
+    let path = try #require(ProcessInfo.processInfo.environment["LLM_PATH"])
+    let asker = Asker(model: LanguageModel { URL(filePath: path) })
+    func entry(_ text: String, daysAgo: Double) -> Entry { Entry(transcript: text, createdAt: .now - daysAgo * 86400) }
+    let diary = [
+        entry("আজ চাকরির ইন্টারভিউ দিলাম। ভালো হয়েছে মনে হয়, তবে ইংরেজি প্রশ্নে একটু আটকে গিয়েছিলাম।", daysAgo: 20),
+        entry("চাকরিটা পেয়ে গেছি! মাকে ফোন করে জানালাম, মা কেঁদে ফেলেছে।", daysAgo: 9),
+        entry("সারাদিন বৃষ্টি। বাসায় খিচুড়ি রান্না করলাম।", daysAgo: 5),
+        entry(String(repeating: "আজ বাজারে গিয়ে পুরোনো বন্ধুর সঙ্গে দেখা হলো, চা খেলাম। ", count: 90), daysAgo: 3),
+    ]
+    // The last question has a matching entry that does not hold the answer.
+    for question in ["চাকরি নিয়ে কী বলেছিলাম?", "মা কেন কেঁদেছিল?", "বন্ধুর সঙ্গে কী করেছি?", "চাকরির বেতন কত?"] {
+        let time = await ContinuousClock().measure {
+            asker.ask(question, in: diary)
+            while asker.phase == .answering { try? await Task.sleep(for: .milliseconds(50)) }
+        }
+        print("LLM [\(time)] \(question) -> \(asker.phase), \(asker.sources.count) sources: \(asker.answer.replacing("\n", with: " "))")
+        #expect(asker.phase == .answered && !asker.sources.isEmpty)
+    }
+}

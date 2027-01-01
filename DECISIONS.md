@@ -107,3 +107,13 @@ No file needs a login. All three large files returned partial content for range 
 - The distress check also decides what to show when an old entry is opened. Nothing about it is stored.
 - **Distress phrases need a professional's review before release.** The list over-matches on purpose, but it cannot catch indirect wording or words the speech model misheard.
 - **Release blocker:** `SupportContact.verified` in `ReflectionSection.swift` is empty. The owner must add a verified local number.
+
+### M5
+- **Prompt layout was chosen by testing** Gemma 4 E2B with three questions, four times each. The system prompt is the spec's. With the entries first and the question last, it wrongly said "not found" for the spec's own example every time. With the question first, all 12 answers were right, so the app uses that.
+- Answers can still be wrong. The screen says so, and the source entries stay below every answer.
+- কাল and পরশু always mean the past. A month without a year means its latest occurrence. Weeks start on the day set in the phone's region.
+- Word endings are removed from questions and entries alike, and two words match if any shortened forms are equal. This sometimes finds an unrelated entry, which then shows as a source.
+- Entries that sound like self-harm appear as sources but are never sent to the model. A question that does gets the fixed support message.
+- A question with a period but no other words returns the newest entries of that period, at most five.
+- Reflection and Ask share one loaded model. Two would not fit in memory.
+- **Qwen 2.5 1.5B failed here too.** Of three questions with an answer in the diary, it said "not found" for two and returned nothing for one. `realModelAnswers` therefore fails with that model. The source entries still appear.

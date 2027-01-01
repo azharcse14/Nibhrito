@@ -5,6 +5,7 @@ import VoiceCore
 struct SettingsView: View {
     @Environment(DiaryStore.self) private var store
     @Query private var entries: [Entry]
+    @Environment(Asker.self) private var asker
     @AppStorage("wifiOnly") private var wifiOnly = true
     @State private var confirmingDelete = false
     @State private var failed = false
@@ -43,6 +44,7 @@ struct SettingsView: View {
                     Button("সব লেখা মুছুন", role: .destructive) { confirmingDelete = true }
                         .confirmationDialog("সব লেখা মুছবেন?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                             Button("সব মুছে ফেলুন", role: .destructive) {
+                                asker.clear()
                                 do { try store.deleteEverything() } catch { failed = true }
                             }
                         } message: {

@@ -10,6 +10,18 @@ struct SupportContact {
     static let verified: SupportContact? = nil
 }
 
+struct SupportSection: View {
+    var body: some View {
+        Section {
+            Text("আপনি যা লিখেছেন, তা খুব কষ্টের। এখন একা থাকবেন না। বিশ্বাস করেন এমন কাউকে ফোন করুন, বা কাছের জরুরি সেবায় যোগাযোগ করুন।")
+                .accessibilityIdentifier("support")
+            if let contact = SupportContact.verified, let url = URL(string: "tel:\(contact.phone)") {
+                Link(destination: url) { Label(contact.name + " · " + contact.phone, systemImage: "phone") }
+            }
+        }
+    }
+}
+
 /// What follows a saved entry: support, or a summary and a question.
 struct ReflectionSection: View {
     @Environment(DiaryStore.self) private var store
@@ -20,13 +32,7 @@ struct ReflectionSection: View {
 
     var body: some View {
         if DistressCheck.matches(entry.transcript) {
-            Section {
-                Text("আপনি যা লিখেছেন, তা খুব কষ্টের। এখন একা থাকবেন না। বিশ্বাস করেন এমন কাউকে ফোন করুন, বা কাছের জরুরি সেবায় যোগাযোগ করুন।")
-                    .accessibilityIdentifier("support")
-                if let contact = SupportContact.verified, let url = URL(string: "tel:\(contact.phone)") {
-                    Link(destination: url) { Label(contact.name + " · " + contact.phone, systemImage: "phone") }
-                }
-            }
+            SupportSection()
         } else if reflector.entryID == entry.id, session.state == .reflecting {
             Section {
                 HStack(spacing: 12) {

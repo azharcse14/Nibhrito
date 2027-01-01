@@ -2,7 +2,7 @@
 
 A private voice diary for iPhone. Speech recognition and the language model run on the phone; diary content never leaves it.
 
-Status: M4 (typed and spoken diary, summary and question, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
+Status: M5 (typed and spoken diary, summary and question, asking the diary, lock, export, model downloads). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
 
 ## Build
 

@@ -23,7 +23,7 @@ struct TodayView: View {
         @Bindable var store = store
         NavigationStack {
             List {
-                Section { DictationButton() }
+                Section { DictationButton(text: $store.draft, ready: "পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।") }
                     .listRowBackground(Color.clear)
                 if let latest, latest.modelContext != nil, answering == nil {
                     ReflectionSection(entry: latest) { answering = latest }

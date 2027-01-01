@@ -5,7 +5,7 @@ import VoiceCore
 @testable import Nibhrito
 
 /// Answers with the given replies in order; "hang" never answers.
-private actor FakeReply: ReplyEngine {
+actor FakeReply: ReplyEngine {
     private var replies: [String]
     private(set) var prompts: [String] = []
     private let failsToLoad: Bool
@@ -60,7 +60,7 @@ private let good = #"{"summary":"বৃষ্টির দিন ছিল।","
         try store.open()
         let entry = try store.add(text, mood: nil)
         let session = VoiceSession(speech: NoSpeech())
-        Reflector(engine: engine) { installed ? URL(filePath: "/model") : nil }.reflect(on: entry, in: store, session: session)
+        Reflector(model: LanguageModel(engine: engine) { installed ? URL(filePath: "/model") : nil }).reflect(on: entry, in: store, session: session)
         while session.state == .reflecting { await Task.yield() }
         let reopened = DiaryStore(directory: directory)
         try reopened.open()
@@ -108,7 +108,7 @@ private let good = #"{"summary":"বৃষ্টির দিন ছিল।","
         try store.open()
         let entry = try store.add("আজ বৃষ্টি ছিল", mood: nil)
         let engine = FakeReply("hang"), session = VoiceSession(speech: NoSpeech())
-        Reflector(engine: engine) { URL(filePath: "/model") }.reflect(on: entry, in: store, session: session)
+        Reflector(model: LanguageModel(engine: engine) { URL(filePath: "/model") }).reflect(on: entry, in: store, session: session)
         while await engine.prompts.isEmpty { await Task.yield() }
         #expect(session.state == .reflecting)
         let relaunched = DiaryStore(directory: directory)

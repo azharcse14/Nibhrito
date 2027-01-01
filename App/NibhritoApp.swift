@@ -1,11 +1,81 @@
 import SwiftUI
+import UIKit
 
 @main
 struct NibhritoApp: App {
+    @State private var store = DiaryStore()
+    @State private var lock = AppLock()
+
     var body: some Scene {
         WindowGroup {
-            // M0 placeholder; the Today screen replaces this in M1.
-            Text(verbatim: "নিভৃত").font(.largeTitle)
+            RootView()
+                .environment(store)
+                .environment(lock)
+                .tint(.brand)
         }
+    }
+}
+
+extension Color {
+    /// Dark green on light, pale green on dark; both exceed 4.5:1 against the background.
+    static let brand = Color(uiColor: UIColor {
+        $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0.61, green: 0.81, blue: 0.75, alpha: 1)
+            : UIColor(red: 0.18, green: 0.36, blue: 0.31, alpha: 1)
+    })
+}
+
+struct RootView: View {
+    @Environment(DiaryStore.self) private var store
+    @Environment(AppLock.self) private var lock
+    @State private var openFailed = false
+
+    var body: some View {
+        Group {
+            if !lock.hasUnlocked {
+                Color(.systemBackground)
+            } else if let container = store.container {
+                TabView {
+                    TodayView().tabItem { Label("আজ", systemImage: "square.and.pencil") }
+                    DiaryTimelineView().tabItem { Label("দিনলিপি", systemImage: "book") }
+                    SettingsView().tabItem { Label("সেটিংস", systemImage: "gearshape") }
+                }
+                .modelContainer(container)
+            } else if openFailed {
+                ContentUnavailableView {
+                    Label("ডায়েরি খোলা যায়নি", systemImage: "lock.iphone")
+                } description: {
+                    Text("ফোন আনলক করে আবার চেষ্টা করুন। আপনার লেখা মুছে যায়নি।")
+                } actions: {
+                    Button("আবার চেষ্টা করুন", action: open)
+                }
+            } else {
+                Color(.systemBackground).onAppear(perform: open)
+            }
+        }
+        // UIKit notifications arrive synchronously, before the app switcher snapshot is taken.
+        .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification)) {
+            if let scene = $0.object as? UIWindowScene { lock.showCover(in: scene) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
+            lock.didEnterBackground()
+            try? store.persistDraft()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification)) { _ in
+            lock.willEnterForeground()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIScene.didActivateNotification)) {
+            if let scene = $0.object as? UIWindowScene { lock.didActivate(scene) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
+            if openFailed { open() }
+        }
+    }
+
+    private func open() {
+        do {
+            try store.open()
+            openFailed = false
+        } catch { openFailed = true }
     }
 }

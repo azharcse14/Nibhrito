@@ -62,3 +62,13 @@ No file needs a login. All three large files returned partial content for range 
 - Bangla is the project's development region from the start, since changing it later is awkward.
 - `Features/` and `Intents/` are added when they get their first file. Permission texts and the privacy manifest arrive with the features that need them.
 - Proposed for M2: add `unpackedBytes` to `models.json`. Section 4 asks for a free-space check on the unpacked size, but the schema has no field for it.
+
+### M1
+- **The diary is excluded from iCloud and computer backups.** The spec asks this only for models, but also says diary content never leaves the phone. The cost: a lost or replaced phone loses the diary unless the user exported it. Settings says so. To change it, remove `isExcludedFromBackup` in `DiaryStore.open()`.
+- File protection is set on the diary folder, so SQLite's side files inherit it. This needs no extra entitlement. The simulator does not enforce it.
+- If the phone has no passcode, the lock opens without a check. Refusing would lock the owner out permanently.
+- The lock and the app switcher cover are a separate window, because a SwiftUI overlay does not cover sheets.
+- Unsaved text on the Today screen is kept in a protected draft file when the app goes to the background.
+- "Delete everything" removes the rows, but SQLite may keep old bytes in its encrypted file until it reuses them.
+- The welcome screen comes with model setup in M2. The mic button comes in M3.
+- Contrast of system secondary and destructive text is not yet checked against WCAG AA. That is part of M6.

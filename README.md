@@ -2,7 +2,7 @@
 
 A private voice diary for iPhone. Speech recognition and the language model run on the phone; diary content never leaves it.
 
-Status: M0 (project skeleton). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
+Status: M1 (typed diary, timeline, lock, export). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
 
 ## Build
 
@@ -15,7 +15,11 @@ export GIT_LFS_SKIP_SMUDGE=1   # LiteRT-LM has LFS files we do not need
 xcodebuild build -project Nibhrito.xcodeproj -scheme Nibhrito \
   -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
 
-# Tests
+# App tests
+xcodebuild test -project Nibhrito.xcodeproj -scheme Nibhrito \
+  -destination 'platform=iOS Simulator,name=<simulator>'
+
+# VoiceCore tests
 cd Packages/VoiceCore
 xcodebuild test -scheme VoiceCore -destination 'platform=iOS Simulator,name=<simulator>'
 ```

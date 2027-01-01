@@ -46,6 +46,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 }
 
 extension Color {
+    /// The system's secondary text and red stay below 4.5:1 on light backgrounds; these do not.
+    static let quiet = Color(uiColor: UIColor { UIColor(white: $0.userInterfaceStyle == .dark ? 0.68 : 0.36, alpha: 1) })
+    static let danger = Color(uiColor: UIColor {
+        $0.userInterfaceStyle == .dark
+            ? UIColor(red: 1, green: 0.55, blue: 0.52, alpha: 1)
+            : UIColor(red: 0.70, green: 0.11, blue: 0.10, alpha: 1)
+    })
+
     /// Dark green on light, pale green on dark; both exceed 4.5:1 against the background.
     static let brand = Color(uiColor: UIColor {
         $0.userInterfaceStyle == .dark
@@ -65,23 +73,41 @@ struct RootView: View {
     @State private var tab = Tab.today
     @AppStorage("setupDone") private var setupDone = false
     @State private var openFailed = false
+    @Environment(\.scenePhase) private var scenePhase
+    private let request = EntryRequest.shared
+
+    /// The microphone never starts while the diary is still locked or covered.
+    private var canStartEntry: Bool {
+        request.isPending && scenePhase == .active && !lock.isLocked && setupDone && store.container != nil
+    }
 
     var body: some View {
         Group {
             if !lock.hasUnlocked {
                 Color(.systemBackground)
             } else if !setupDone {
-                SetupView { setupDone = true }
+                SetupView {
+                    request.isPending = false  // asked for before there was a diary
+                    setupDone = true
+                }
             } else if let container = store.container {
                 TabView(selection: $tab) {
-                    TodayView().tabItem { Label("আজ", systemImage: "square.and.pencil") }.tag(Tab.today)
+                    TodayView(starts: canStartEntry).tabItem { Label("আজ", systemImage: "square.and.pencil") }.tag(Tab.today)
                     DiaryTimelineView().tabItem { Label("দিনলিপি", systemImage: "book") }.tag(Tab.timeline)
                     AskView().tabItem { Label("জিজ্ঞাসা", systemImage: "bubble.left.and.text.bubble.right") }.tag(Tab.ask)
                     SettingsView().tabItem { Label("সেটিংস", systemImage: "gearshape") }.tag(Tab.settings)
                 }
                 .modelContainer(container)
+                .onChange(of: canStartEntry, initial: true) {
+                    guard canStartEntry, tab != .today else { return }
+                    session.cancel()
+                    tab = .today
+                }
                 // The microphone must not stay on behind another screen.
-                .onChange(of: tab) { Task { await session.stop() } }
+                .onChange(of: tab) {
+                    guard session.state == .listening else { return }
+                    Task { await session.stop() }
+                }
             } else if openFailed {
                 ContentUnavailableView {
                     Label("ডায়েরি খোলা যায়নি", systemImage: "lock.iphone")
@@ -100,6 +126,7 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
             lock.didEnterBackground()
+            request.isPending = false  // or the microphone could start at some much later unlock
             session.cancel()  // what was heard so far is already in the draft
             asker.stop()
             Task { await model.release() }  // iOS forbids GPU work in the background

@@ -1,3 +1,4 @@
+import Accessibility
 import Foundation
 import Observation
 import VoiceCore
@@ -22,6 +23,7 @@ final class Reflector {
             // The entry may have been edited or deleted meanwhile.
             guard !Task.isCancelled, entry.modelContext != nil, entry.transcript == text else { return }
             try? store.reflect(reflection, on: entry)
+            AccessibilityNotification.Announcement(reflection.question).post()
         }
     }
 }

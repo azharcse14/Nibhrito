@@ -69,7 +69,8 @@ public final class VoiceSession {
         end(.idle)
     }
 
-    public func reset() { if state != .listening { state = .idle } }
+    /// Clears the result of the last recording. Work in progress goes on.
+    public func reset() { if state != .listening, state != .reflecting { state = .idle } }
 
     /// For memory warnings; the model is loaded again on the next start.
     public func releaseMemory() async {

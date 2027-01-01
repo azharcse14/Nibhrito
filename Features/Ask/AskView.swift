@@ -18,13 +18,13 @@ struct AskView: View {
                 Section { DictationButton(text: $question, ready: "পড়ে দেখুন, তারপর জিজ্ঞেস করুন।") }
                     .listRowBackground(Color.clear)
                 Section {
-                    TextField("গত মাসে চাকরি নিয়ে কী বলেছিলাম?", text: $question, axis: .vertical)
+                    TextField("গত মাসে চাকরি নিয়ে কী বলেছিলাম?", text: $question, prompt: Text("গত মাসে চাকরি নিয়ে কী বলেছিলাম?").foregroundStyle(Color.quiet), axis: .vertical)
                         .focused($writing)
                         .disabled(session.state == .listening)
                         .accessibilityIdentifier("ask-field")
                     Button(action: ask) {
                         Text("জিজ্ঞেস করুন")
-                            .foregroundStyle(canAsk ? Color(.systemBackground) : Color.secondary)
+                            .foregroundStyle(canAsk ? Color(.systemBackground) : Color.quiet)
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -35,6 +35,10 @@ struct AskView: View {
                 result
             }
             .scrollDismissesKeyboard(.interactively)
+            .onChange(of: asker.phase) {
+                // VoiceOver users would not notice the answer arriving further down.
+                if asker.phase == .answered { AccessibilityNotification.Announcement(asker.answer).post() }
+            }
             .navigationTitle("জিজ্ঞাসা")
             .navigationDestination(for: Entry.self) { EntryView(entry: $0) }
         }
@@ -46,7 +50,7 @@ struct AskView: View {
         case .support: SupportSection()
         case .notFound: Section { Text("এ বিষয়ে কোনো লেখা পাইনি।").accessibilityIdentifier("not-found") }
         case .answering:
-            Section("উত্তর") {
+            Section(header: Text("উত্তর").foregroundStyle(Color.quiet)) {
                 if !asker.answer.isEmpty { Text(asker.answer) }
                 HStack(spacing: 12) {
                     ProgressView()
@@ -57,17 +61,17 @@ struct AskView: View {
             }
         case .answered:
             Section {
-                Text(asker.answer).textSelection(.enabled)
+                Text(asker.answer).textSelection(.enabled).accessibilityIdentifier("reply")
             } header: {
-                Text("উত্তর")
+                Text("উত্তর").foregroundStyle(Color.quiet)
             } footer: {
-                Text("উত্তরে ভুল থাকতে পারে। নিচের লেখাগুলো মিলিয়ে দেখুন।")
+                Text("উত্তরে ভুল থাকতে পারে। নিচের লেখাগুলো মিলিয়ে দেখুন।").foregroundStyle(Color.quiet)
             }
         case .sourcesOnly: EmptyView()
         }
         let sources = asker.sources.filter { $0.modelContext != nil }
         if !sources.isEmpty {
-            Section("যেসব লেখা পাওয়া গেছে") { ForEach(sources) { EntryLink(entry: $0) } }
+            Section(header: Text("যেসব লেখা পাওয়া গেছে").foregroundStyle(Color.quiet)) { ForEach(sources) { EntryLink(entry: $0) } }
         }
     }
 

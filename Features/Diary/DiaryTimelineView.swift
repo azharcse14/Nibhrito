@@ -10,7 +10,7 @@ struct DiaryTimelineView: View {
         NavigationStack {
             let sections = entries.matching(search: search, mood: mood).byMonth()
             List(sections) { section in
-                Section(section.id.formatted(.dateTime.month(.wide).year())) {
+                Section(header: Text(section.id, format: .dateTime.month(.wide).year()).foregroundStyle(Color.quiet)) {
                     ForEach(section.entries) { EntryLink(entry: $0) }
                 }
             }
@@ -53,7 +53,7 @@ struct EntryLink: View {
                     if let mood = entry.mood { Label(mood.title, systemImage: mood.symbol) }
                 }
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.quiet)
             }
             .padding(.vertical, 4)
         }

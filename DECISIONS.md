@@ -117,3 +117,19 @@ No file needs a login. All three large files returned partial content for range 
 - A question with a period but no other words returns the newest entries of that period, at most five.
 - Reflection and Ask share one loaded model. Two would not fit in memory.
 - **Qwen 2.5 1.5B failed here too.** Of three questions with an answer in the diary, it said "not found" for two and returned nothing for one. `realModelAnswers` therefore fails with that model. The source entries still appear.
+
+### M6
+- **Shortcut:** "Start a diary entry" appears in Shortcuts by itself and can be chosen for the Action button. Listening starts only when the app is active and unlocked. A request that is still waiting when the app goes to the background is dropped, so the microphone cannot start at some later unlock. Nothing starts behind an open sheet, because closing it could lose an unsaved edit.
+- Siri does not understand Bangla, so its spoken phrases are only useful in English. The Shortcuts app and the Action button do not depend on that.
+- **Colours:** the system's secondary text and red fall below WCAG AA on light backgrounds, so the app uses its own. Apple's accessibility audit runs on every main screen in light and dark. It ignores text seen through a translucent bar, and disabled buttons.
+- The audit's Dynamic Type check is not used, because it also flags system bars and rows that do scale. `testLargestText` takes screenshots at the largest size instead. At those sizes the setup buttons move to the end of the page.
+- **Archive:** an unsigned archive builds. Signing it needs the owner's team.
+- **Full flow:** write, summary and question, ask, and sources ran in the simulator with the real Gemma model. The only networking code in the app is the model download. Airplane mode on a real iPhone is still untested.
+- The app icon was drawn for this project. Replace `App/Assets.xcassets/AppIcon.appiconset/icon.png` to change it.
+
+## Before release
+1. Choose a signing team, and check that it allows the increased memory limit.
+2. Add a verified local number to `SupportContact.verified`.
+3. Have a mental health professional review the distress phrases.
+4. Decide whether to keep Qwen 2.5 1.5B.
+5. On an iPhone, test: speaking in airplane mode, phone calls and headphones during recording, Face ID, the Action button, VoiceOver, model download speed, and Gemma's speed and memory use.

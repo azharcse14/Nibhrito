@@ -70,6 +70,23 @@
         }
       }
     },
+    "অ্যাপ খোলে, আর আনলক হলে শুনতে শুরু করে।": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাপ খোলে, আর আনলক হলে শুনতে শুরু করে।"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the app and starts listening once it is unlocked."
+          }
+        }
+      }
+    },
     "অ্যাপ লক": {
       "extractionState": "manual",
       "localizations": {
@@ -1124,6 +1141,23 @@
         }
       }
     },
+    "ডায়েরিতে নতুন লেখা শুরু করুন": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডায়েরিতে নতুন লেখা শুরু করুন"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a diary entry"
+          }
+        }
+      }
+    },
     "থামান": {
       "extractionState": "manual",
       "localizations": {
@@ -1154,6 +1188,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timeline"
+          }
+        }
+      }
+    },
+    "নতুন লেখা": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নতুন লেখা"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New entry"
           }
         }
       }

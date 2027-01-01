@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "bn",
+  "version": "1.0",
+  "strings": {
+    "${applicationName} ডায়েরি শুরু করো": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ডায়েরি শুরু করো"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start my ${applicationName} diary"
+          }
+        }
+      }
+    },
+    "${applicationName}-এ নতুন লেখা শুরু করো": {
+      "extractionState": "manual",
+      "localizations": {
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}-এ নতুন লেখা শুরু করো"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a new entry in ${applicationName}"
+          }
+        }
+      }
+    }
+  }
+}

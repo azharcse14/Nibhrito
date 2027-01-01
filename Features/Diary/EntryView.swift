@@ -16,13 +16,14 @@ struct EntryView: View {
                     Text(entry.transcript).textSelection(.enabled)
                 } footer: {
                     if let editedAt = entry.editedAt {
-                        Text("সম্পাদিত: \(editedAt.formatted(date: .abbreviated, time: .shortened))")
+                        Text("সম্পাদিত: \(editedAt.formatted(date: .abbreviated, time: .shortened))").foregroundStyle(Color.quiet)
                     }
                 }
                 ReflectionSection(entry: entry)
                 if let mood = entry.mood { Label(mood.title, systemImage: mood.symbol) }
                 Section {
                     Button("লেখাটি মুছুন", role: .destructive) { confirmingDelete = true }
+                        .foregroundStyle(Color.danger)
                         .confirmationDialog("লেখাটি মুছবেন?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                             Button("মুছে ফেলুন", role: .destructive, action: delete)
                         } message: {

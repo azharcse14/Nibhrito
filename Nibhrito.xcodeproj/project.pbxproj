@@ -9,6 +9,7 @@
 		A10000000000000000000003 /* Nibhrito.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nibhrito.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000004 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
 		A10000000000000000000020 /* Features */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Features; sourceTree = "<group>"; };
+		A10000000000000000000023 /* Intents */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Intents; sourceTree = "<group>"; };
 		A10000000000000000000021 /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Tests; sourceTree = "<group>"; };
 		A10000000000000000000022 /* UITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = UITests; sourceTree = "<group>"; };
 		A10000000000000000000005 = {
@@ -69,6 +70,7 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000004 /* App */,
 				A10000000000000000000020 /* Features */,
+				A10000000000000000000023 /* Intents */,
 			);
 			name = Nibhrito;
 			packageProductDependencies = (
@@ -171,6 +173,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "নিভৃত";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "আপনার ডায়েরি লক রাখতে Face ID ব্যবহার হয়।";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "আপনার কথা লেখায় রূপ দিতে মাইক্রোফোন লাগে। অডিও ফোনের বাইরে যায় না।";
@@ -194,6 +197,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "নিভৃত";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "আপনার ডায়েরি লক রাখতে Face ID ব্যবহার হয়।";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "আপনার কথা লেখায় রূপ দিতে মাইক্রোফোন লাগে। অডিও ফোনের বাইরে যায় না।";

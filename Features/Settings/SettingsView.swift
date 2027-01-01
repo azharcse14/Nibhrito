@@ -16,15 +16,15 @@ struct SettingsView: View {
                 Section {
                     LockToggle()
                 } footer: {
-                    Text("Face ID বা পাসকোড দিয়ে খুলবে। ১ মিনিট বাইরে থাকলে আবার লক হবে।")
+                    Text("Face ID বা পাসকোড দিয়ে খুলবে। ১ মিনিট বাইরে থাকলে আবার লক হবে।").foregroundStyle(Color.quiet)
                 }
                 Section {
                     ForEach(DownloadingModelStore.app.catalog) { ModelRow(spec: $0, wifiOnly: wifiOnly) }
                     Toggle("শুধু Wi-Fi দিয়ে ডাউনলোড", isOn: $wifiOnly)
                 } header: {
-                    Text("মডেল")
+                    Text("মডেল").foregroundStyle(Color.quiet)
                 } footer: {
-                    FreeSpaceText()
+                    FreeSpaceText().foregroundStyle(Color.quiet)
                 }
                 Section {
                     let diary = DiaryExport(entries)
@@ -35,13 +35,14 @@ struct SettingsView: View {
                         Label("JSON হিসেবে নিন", systemImage: "curlybraces")
                     }
                 } header: {
-                    Text("এক্সপোর্ট")
+                    Text("এক্সপোর্ট").foregroundStyle(Color.quiet)
                 } footer: {
-                    Text("লেখা শুধু এই ফোনে থাকে, iCloud ব্যাকআপেও যায় না। ফোন বদলানোর আগে এক্সপোর্ট করে রাখুন।")
+                    Text("লেখা শুধু এই ফোনে থাকে, iCloud ব্যাকআপেও যায় না। ফোন বদলানোর আগে এক্সপোর্ট করে রাখুন।").foregroundStyle(Color.quiet)
                 }
                 .disabled(entries.isEmpty)
                 Section {
                     Button("সব লেখা মুছুন", role: .destructive) { confirmingDelete = true }
+                        .foregroundStyle(Color.danger)
                         .confirmationDialog("সব লেখা মুছবেন?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                             Button("সব মুছে ফেলুন", role: .destructive) {
                                 asker.clear()
@@ -51,7 +52,7 @@ struct SettingsView: View {
                             Text("এটি আর ফেরানো যাবে না।")
                         }
                 } footer: {
-                    Text("নিভৃত পেশাদার মানসিক স্বাস্থ্যসেবার বিকল্প নয়।")
+                    Text("নিভৃত পেশাদার মানসিক স্বাস্থ্যসেবার বিকল্প নয়।").foregroundStyle(Color.quiet)
                 }
             }
             .navigationTitle("সেটিংস")

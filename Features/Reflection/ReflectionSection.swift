@@ -44,10 +44,10 @@ struct ReflectionSection: View {
             }
         } else if let question = entry.question {
             Section {
-                if let summary = entry.summary { Text(summary) }
+                if let summary = entry.summary { Text(summary).accessibilityIdentifier("summary") }
                 Text(question).font(.headline).accessibilityIdentifier("question")
                 if !entry.tags.isEmpty {
-                    Text(verbatim: entry.tags.map { "#\($0)" }.joined(separator: " ")).font(.footnote).foregroundStyle(.secondary)
+                    Text(verbatim: entry.tags.map { "#\($0)" }.joined(separator: " ")).font(.footnote).foregroundStyle(Color.quiet)
                 }
                 if let answer { Button("উত্তর দিন", action: answer).accessibilityIdentifier("answer") }
             }

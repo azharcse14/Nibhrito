@@ -114,6 +114,166 @@ final class DiaryFlowTests: XCTestCase {
         attach(app, "models")
     }
 
+    /// The system's own audit on every screen: contrast, clipped text, labels, touch targets.
+    @MainActor func testAccessibilityLight() throws { try audit(.light) }
+    @MainActor func testAccessibilityDark() throws { try audit(.dark) }
+
+    @MainActor private func audit(_ appearance: XCUIDevice.Appearance) throws {
+        let before = XCUIDevice.shared.appearance
+        XCUIDevice.shared.appearance = appearance
+        defer { XCUIDevice.shared.appearance = before }
+        let app = XCUIApplication()
+        let language = ["-AppleLanguages", "(bn)", "-AppleLocale", "bn_BD", "-lockEnabled", "NO"]
+        let style = appearance == .dark ? "dark" : "light"
+        func check(_ screen: String) throws {
+            attach(app, "\(style)-\(screen)")
+            let bars = [app.navigationBars.firstMatch, app.tabBars.firstMatch, app.buttons["start"]].filter(\.exists).map { $0.frame.insetBy(dx: -40, dy: -80) }
+            // Text size is checked by eye in testLargestText: the audit also flags system bars and rows that do scale.
+            try app.performAccessibilityAudit(for: [.contrast, .hitRegion, .sufficientElementDescription, .trait, .elementDetection]) { issue in
+                guard let element = issue.element else { return issue.auditType == .contrast }
+                // Rows sliding under a translucent bar are measured through its blur.
+                let ignored = issue.auditType == .contrast && (!element.isEnabled || bars.contains { $0.intersects(element.frame) })
+                if !ignored { print("AUDIT \(style) \(screen): \(issue.compactDescription) | \(element.debugDescription.prefix(160))") }
+                return ignored
+            }
+        }
+        app.launchArguments = language + ["-setupDone", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons["later"].waitForExistence(timeout: 10))
+        try check("setup")
+        app.terminate()
+
+        app.launchArguments = language + ["-setupDone", "YES"]
+        app.launch()
+        let draft = app.descendants(matching: .any)["draft"].firstMatch
+        XCTAssertTrue(draft.waitForExistence(timeout: 10))
+        draft.tap()
+        draft.typeText("audit")
+        app.buttons["save"].tap()
+        XCTAssertTrue(app.staticTexts["question"].waitForExistence(timeout: 10))
+        try check("today")
+        app.tabBars.buttons["দিনলিপি"].tap()
+        try check("timeline")
+        app.staticTexts["audit"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["সম্পাদনা"].waitForExistence(timeout: 5))
+        try check("entry")
+        app.tabBars.buttons["জিজ্ঞাসা"].tap()
+        let field = app.descendants(matching: .any)["ask-field"].firstMatch
+        field.tap()
+        field.typeText("audit")
+        app.buttons["ask"].tap()
+        try check("ask")
+        app.tabBars.buttons["সেটিংস"].tap()
+        try check("settings")
+        app.swipeUp()
+        try check("settings-end")
+    }
+
+    /// Runs the real App Shortcut from Apple's Shortcuts app. Without voice files, asking to
+    /// listen shows them, which proves the request arrived without using a microphone.
+    @MainActor func testShortcutStartsEntry() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-lockEnabled", "NO", "-setupDone", "YES"]
+        app.launch()
+        app.tabBars.buttons["Settings"].tap()
+        XCUIDevice.shared.press(.home)
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        shortcuts.launchArguments = ["-AppleLanguages", "(en)"]
+        shortcuts.launch()
+        let welcome = shortcuts.buttons["Continue"]
+        if welcome.waitForExistence(timeout: 5) { welcome.tap() }
+        sleep(2)
+        attach(shortcuts, "shortcuts")
+        if shortcuts.buttons["BackButton"].exists { shortcuts.buttons["BackButton"].tap() }
+        let named = { (names: [String]) in
+            shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", names)).firstMatch
+        }
+        let section = named(["Nibhrito", "নিভৃত"])
+        for _ in 0..<4 where !section.exists { shortcuts.swipeUp() }
+        if !section.exists { print(shortcuts.debugDescription) }
+        attach(shortcuts, "shortcuts-library")
+        section.tap()
+        let tile = named(["New entry", "নতুন লেখা", "Start a diary entry", "ডায়েরিতে নতুন লেখা শুরু করুন"])
+        if !tile.waitForExistence(timeout: 5) { print(shortcuts.debugDescription) }
+        attach(shortcuts, "shortcuts-app")
+        tile.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
+        let voiceFiles = app.buttons["download-asr-bn"]
+        XCTAssertTrue(voiceFiles.waitForExistence(timeout: 10))
+        sleep(1)
+        XCTAssertTrue(voiceFiles.isHittable)
+        attach(app, "shortcut-result")
+
+        // While the diary is locked, the same request must wait.
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-lockEnabled", "YES", "-setupDone", "YES"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Open diary"].waitForExistence(timeout: 10))
+        shortcuts.activate()
+        tile.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
+        XCTAssertFalse(voiceFiles.waitForExistence(timeout: 4))
+        attach(app, "shortcut-locked")
+    }
+
+    /// Needs a real language model already installed in the simulator. Run with TEST_RUNNER_LLM=1.
+    @MainActor func testWithLanguageModel() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["LLM"] == "1")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(bn)", "-AppleLocale", "bn_BD", "-lockEnabled", "NO", "-setupDone", "YES"]
+        app.launch()
+        let draft = app.descendants(matching: .any)["draft"].firstMatch
+        XCTAssertTrue(draft.waitForExistence(timeout: 10))
+        sleep(1)
+        draft.tap()
+        draft.typeText("চাকরিটা পেয়ে গেছি! মাকে ফোন করে জানালাম, মা খুশিতে কেঁদে ফেলেছে।")
+        app.buttons["save"].tap()
+        XCTAssertTrue(app.staticTexts["summary"].waitForExistence(timeout: 90), "a bundled question has no summary")
+        sleep(2)
+        attach(app, "real-today")
+        app.tabBars.buttons["জিজ্ঞাসা"].tap()
+        let field = app.descendants(matching: .any)["ask-field"].firstMatch
+        field.tap()
+        field.typeText("চাকরি নিয়ে কী বলেছিলাম?")
+        app.buttons["ask"].tap()
+        XCTAssertTrue(app.staticTexts["reply"].waitForExistence(timeout: 90))
+        sleep(2)
+        attach(app, "real-ask")
+        app.tabBars.buttons["দিনলিপি"].tap()
+        sleep(1)
+        attach(app, "real-timeline")
+        app.tabBars.buttons["সেটিংস"].tap()
+        sleep(1)
+        attach(app, "real-settings")
+    }
+
+    /// The largest text size, to look at: everything must stay readable and reachable.
+    @MainActor func testLargestText() {
+        let app = XCUIApplication()
+        let arguments = ["-AppleLanguages", "(bn)", "-lockEnabled", "NO",
+                         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchArguments = arguments + ["-setupDone", "NO"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
+        attach(app, "large-setup")
+        for _ in 0..<12 where !app.buttons["later"].isHittable { app.swipeUp() }
+        XCTAssertTrue(app.buttons["later"].isHittable)
+        attach(app, "large-setup-end")
+        app.terminate()
+        app.launchArguments = arguments + ["-setupDone", "YES"]
+        app.launch()
+        XCTAssertTrue(app.buttons["mic"].waitForExistence(timeout: 10))
+        attach(app, "large-today")
+        app.buttons["mic"].tap()
+        XCTAssertTrue(app.buttons["download-asr-bn"].waitForExistence(timeout: 5))
+        attach(app, "large-voice")
+        app.buttons["বন্ধ করুন"].tap()
+        app.tabBars.buttons["সেটিংস"].tap()
+        attach(app, "large-settings")
+    }
+
     @MainActor private func attach(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name

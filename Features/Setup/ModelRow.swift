@@ -47,7 +47,7 @@ struct ModelRow: View {
         VStack(alignment: .leading, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(spec.localizedTitle)
-                Text(verbatim: spec.details).font(.footnote).foregroundStyle(.secondary)
+                Text(verbatim: spec.details).font(.footnote).foregroundStyle(Color.quiet)
                 if !store.isSuitable(spec) {
                     Text("এই ফোনের মেমোরির জন্য বড় হতে পারে।").font(.footnote)
                 }
@@ -87,6 +87,7 @@ struct ModelRow: View {
                 Label("প্রস্তুত", systemImage: "checkmark.circle").accessibilityIdentifier("installed-\(spec.id)")
                 Spacer()
                 Button("মুছুন", role: .destructive) { confirmingDelete = true }
+                    .foregroundStyle(Color.danger)
                     .buttonStyle(.bordered)
                     .confirmationDialog("মডেলটি মুছবেন?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                         Button("মুছে ফেলুন", role: .destructive) { run { try await store.delete(spec.id) } }
@@ -98,12 +99,17 @@ struct ModelRow: View {
     }
 
     private func actions(download title: LocalizedStringKey) -> some View {
-        HStack {
-            Button(title) { run { try await store.download(spec.id, wifiOnly: wifiOnly) } }
-                .accessibilityIdentifier("download-\(spec.id)")
-            Button("ফাইল থেকে নিন") { importing = true }
+        ViewThatFits(in: .horizontal) {
+            HStack { actionButtons(download: title) }
+            VStack(alignment: .leading) { actionButtons(download: title) }
         }
         .buttonStyle(.bordered)
+    }
+
+    @ViewBuilder private func actionButtons(download title: LocalizedStringKey) -> some View {
+        Button(title) { run { try await store.download(spec.id, wifiOnly: wifiOnly) } }
+            .accessibilityIdentifier("download-\(spec.id)")
+        Button("ফাইল থেকে নিন") { importing = true }
     }
 
     private func run(_ work: @escaping () async throws -> Void) {

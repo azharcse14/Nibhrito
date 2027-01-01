@@ -7,6 +7,8 @@ struct DictationButton: View {
     @Binding var text: String
     /// Shown once the spoken text is complete.
     let ready: LocalizedStringKey
+    /// Turns true to start listening without a tap.
+    var starts = false
     @Environment(VoiceSession.self) private var session
     @Environment(\.openURL) private var openURL
     @AppStorage("wifiOnly") private var wifiOnly = true
@@ -19,7 +21,7 @@ struct DictationButton: View {
         VStack(spacing: 12) {
             Button(action: toggle) {
                 Image(systemName: listening ? "stop.fill" : "mic.fill")
-                    .font(.title)
+                    .font(.system(size: 28))  // the caption below scales instead
                     .foregroundStyle(Color(.systemBackground))
                     .frame(width: 76, height: 76)
                     .background(.tint, in: .circle)
@@ -32,6 +34,13 @@ struct DictationButton: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
         .onChange(of: listening) { UIApplication.shared.isIdleTimerDisabled = listening }
+        .onChange(of: starts, initial: true) {
+            guard starts else { return }
+            EntryRequest.shared.isPending = false
+            // Not behind a sheet: closing it could lose an unsaved edit, and the microphone must be visible.
+            guard !listening, !isSheetOpen else { return }
+            toggle()
+        }
         .sheet(isPresented: $needsModels) { speechModels }
         .alert("মাইক্রোফোন বন্ধ আছে", isPresented: $denied) {
             Button("ফোনের সেটিংস খুলুন") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
@@ -62,7 +71,7 @@ struct DictationButton: View {
                     ForEach(DownloadingModelStore.app.catalog.filter { $0.type != .llm }) { ModelRow(spec: $0, wifiOnly: wifiOnly) }
                     Toggle("শুধু Wi-Fi দিয়ে ডাউনলোড", isOn: $wifiOnly)
                 } footer: {
-                    Text("বলে লিখতে এই দুটি ফাইল লাগে। একবার ডাউনলোড হলে ইন্টারনেট ছাড়াই চলে।")
+                    Text("বলে লিখতে এই দুটি ফাইল লাগে। একবার ডাউনলোড হলে ইন্টারনেট ছাড়াই চলে।").foregroundStyle(Color.quiet)
                 }
             }
             .navigationTitle("বাংলা ভয়েস")
@@ -70,6 +79,11 @@ struct DictationButton: View {
             .toolbar { Button("বন্ধ করুন") { needsModels = false } }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private var isSheetOpen: Bool {
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+            .contains { $0.rootViewController?.presentedViewController != nil }
     }
 
     private func toggle() {

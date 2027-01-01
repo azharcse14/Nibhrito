@@ -3,6 +3,8 @@ import SwiftUI
 import VoiceCore
 
 struct TodayView: View {
+    /// True when the owner asked for a new entry from outside the app.
+    let starts: Bool
     @Environment(DiaryStore.self) private var store
     @Environment(VoiceSession.self) private var session
     @Environment(Reflector.self) private var reflector
@@ -13,6 +15,7 @@ struct TodayView: View {
     /// Set while the draft is an answer to that entry's question.
     @State private var answering: Entry?
     @State private var failed = false
+    @State private var path: [Entry] = []
     @FocusState private var writing: Bool
 
     private var text: String { store.draft.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -21,9 +24,9 @@ struct TodayView: View {
 
     var body: some View {
         @Bindable var store = store
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
-                Section { DictationButton(text: $store.draft, ready: "পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।") }
+                Section { DictationButton(text: $store.draft, ready: "পড়ে দেখুন, দরকার হলে ঠিক করে সংরক্ষণ করুন।", starts: starts) }
                     .listRowBackground(Color.clear)
                 if let latest, latest.modelContext != nil, answering == nil {
                     ReflectionSection(entry: latest) { answering = latest }
@@ -32,7 +35,7 @@ struct TodayView: View {
                     if let question = answering?.question {
                         Text(question).font(.headline)
                     }
-                    TextField("আজ কেমন কাটল?", text: $store.draft, axis: .vertical)
+                    TextField("আজ কেমন কাটল?", text: $store.draft, prompt: Text("আজ কেমন কাটল?").foregroundStyle(Color.quiet), axis: .vertical)
                         .lineLimit(5...)
                         .focused($writing)
                         .disabled(listening)
@@ -44,7 +47,7 @@ struct TodayView: View {
                     }
                     Button(action: save) {
                         Text("সংরক্ষণ করুন")
-                            .foregroundStyle(text.isEmpty || listening ? Color.secondary : Color(.systemBackground))
+                            .foregroundStyle(text.isEmpty || listening ? Color.quiet : Color(.systemBackground))
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -54,12 +57,17 @@ struct TodayView: View {
                 }
                 let today = entries.filter { Calendar.current.isDateInToday($0.createdAt) }
                 if !today.isEmpty {
-                    Section("আজকের লেখা") {
+                    Section(header: Text("আজকের লেখা").foregroundStyle(Color.quiet)) {
                         ForEach(today) { EntryLink(entry: $0) }
                     }
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            .onChange(of: starts, initial: true) {
+                guard starts else { return }
+                path = []
+                answering = nil
+            }
             .navigationTitle("আজ")
             .navigationDestination(for: Entry.self) { EntryView(entry: $0) }
             .saveFailedAlert($failed)

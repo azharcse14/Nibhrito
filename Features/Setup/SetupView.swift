@@ -4,6 +4,7 @@ import VoiceCore
 struct SetupView: View {
     let finish: () -> Void
     @AppStorage("wifiOnly") private var wifiOnly = true
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var wantsVoice = true
     @State private var llm: String? = DownloadingModelStore.app.recommended()?.id
     @State private var problem: String?
@@ -26,9 +27,9 @@ struct SetupView: View {
                         choice("বাংলা ভয়েস", details: speech.map(\.details).joined(separator: "\n"))
                     }
                 } header: {
-                    Text("বলে লেখা")
+                    Text("বলে লেখা").foregroundStyle(Color.quiet)
                 } footer: {
-                    Text("আপনার কথা ফোনেই লেখায় বদলায়।")
+                    Text("আপনার কথা ফোনেই লেখায় বদলায়।").foregroundStyle(Color.quiet)
                 }
                 Section {
                     Picker("সহায়ক মডেল", selection: $llm) {
@@ -41,37 +42,24 @@ struct SetupView: View {
                     .pickerStyle(.inline)
                     .labelsHidden()
                 } header: {
-                    Text("সারাংশ ও প্রশ্ন")
+                    Text("সারাংশ ও প্রশ্ন").foregroundStyle(Color.quiet)
                 } footer: {
-                    Text("এটি ছাড়াও ডায়েরি পুরোপুরি চলে।")
+                    Text("এটি ছাড়াও ডায়েরি পুরোপুরি চলে।").foregroundStyle(Color.quiet)
                 }
                 Section {
                     Toggle("শুধু Wi-Fi দিয়ে ডাউনলোড", isOn: $wifiOnly)
                 } footer: {
                     VStack(alignment: .leading) {
-                        FreeSpaceText()
-                        Text("পরে সেটিংস থেকেও ডাউনলোড করা যাবে।")
+                        FreeSpaceText().foregroundStyle(Color.quiet)
+                        Text("পরে সেটিংস থেকেও ডাউনলোড করা যাবে।").foregroundStyle(Color.quiet)
                     }
                 }
+                // Pinned to the bottom, buttons this large would cover half the text.
+                if largeText { buttons.buttonStyle(.borderless).listRowBackground(Color.clear) }
             }
             .navigationTitle(Text(verbatim: "নিভৃত"))
             .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 8) {
-                    Button(action: start) {
-                        Text("ডাউনলোড করুন (\(chosen.reduce(0) { $0 + $1.sizeBytes }.formatted(.byteCount(style: .file))))")
-                            .foregroundStyle(chosen.isEmpty ? Color.secondary : Color(.systemBackground))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(chosen.isEmpty)
-                    .accessibilityIdentifier("start")
-                    Button("এখন নয়", action: finish)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityIdentifier("later")
-                }
-                .controlSize(.large)
-                .padding()
-                .background(.bar)
+                if !largeText { buttons.padding().background(.bar) }
             }
             .alert("ডাউনলোড শুরু হয়নি", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {} message: {
                 Text(message(for: problem ?? ""))
@@ -79,10 +67,29 @@ struct SetupView: View {
         }
     }
 
+    private var largeText: Bool { typeSize.isAccessibilitySize }
+
+    private var buttons: some View {
+        VStack(spacing: 8) {
+            Button(action: start) {
+                Text("ডাউনলোড করুন (\(chosen.reduce(0) { $0 + $1.sizeBytes }.formatted(.byteCount(style: .file))))")
+                    .foregroundStyle(chosen.isEmpty ? Color.quiet : Color(.systemBackground))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(chosen.isEmpty)
+            .accessibilityIdentifier("start")
+            Button("এখন নয়", action: finish)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("later")
+        }
+        .controlSize(.large)
+    }
+
     private func choice(_ title: LocalizedStringKey, details: String, warning: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-            Text(verbatim: details).font(.footnote).foregroundStyle(.secondary)
+            Text(verbatim: details).font(.footnote).foregroundStyle(Color.quiet)
             if warning { Text("এই ফোনের মেমোরির জন্য বড় হতে পারে।").font(.footnote) }
         }
     }

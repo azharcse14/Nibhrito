@@ -1,0 +1,64 @@
+# Decisions
+
+Results of the VERIFY items in `SPEC.md`, and every deviation from it. Checked on 2027-01-01.
+
+## VERIFY results
+
+### 1. LiteRT-LM: minimum iOS, version, API
+- Pinned to exactly `0.21.0` (released 2026-12-17). Product `LiteRTLM`.
+- Minimum is iOS 15.0, stated in `Package.swift` and in the device binary's load command. Our iOS 17 target is fine.
+- The calls in the spec compile against this tag (`UpstreamAPITests.swift`). Notes:
+  - `SamplerConfig` takes `Float`, so convert from `ReplyConfig`'s `Double`.
+  - The last stream chunk has no content, only `finishReason`.
+  - `sendMessageStream` has a `maxOutputTokens` argument. Use it.
+  - `EngineConfig` has `maxNumTokens` for the context size.
+- The framework is dynamic and arm64 only. An Intel Mac simulator will not work.
+- The `main` branch already differs from `0.21.0` in `swift/`. Read the tag, not `main`.
+
+### 2. LiteRT-LM: cancelling generation
+- Call `conversation.cancel()`, then `conversation.close()`.
+- Dropping or cancelling the Swift stream does **not** stop native generation: `0.21.0` sets no `onTermination` handler. `ReplyEngine` must call `cancel()` itself.
+- A cancelled conversation is dead (`isAlive == false`). Create one conversation per `generate` call.
+- `close()` blocks until the native callbacks finish. Keep it off the main actor.
+
+### 3. TinyASRSwift: version and API
+- Pinned to exactly `0.3.0` (released 2026-12-30). Product `TinyASR`, minimum iOS 15.
+- API: `Model(asrURL:vadURL:threads:)`, `makeStreamingRecognizer(language:)`, `push([Float])`, `finish()`. Input is 16 kHz mono float in [-1, 1].
+- Calls block. Run them on a user-initiated queue, never on the main actor.
+- Events: `commit` appends final words, `partial` replaces the provisional text (`open` + `tail`), `eou` gives an end-of-turn score, `replace` only occurs with the optional paragraph model.
+- `push` throws on any sample outside [-1, 1], so clamp after resampling.
+- Smoke test on a Mac with the real `bn` pack and a synthetic Bangla voice (6.8 s, two sentences): correct except `নিয়ে` heard as `নিজে` and `মেঘ` as `মেঘও`. This used the file API, not streaming, and not an iPhone.
+- The package says it has not been tested on a physical iPhone. M3 must do that.
+
+**Risk:** the package is days old, has one maintainer, and ships a prebuilt binary. It includes its build script, source commit (`c2e03f2`) and patch, so we can rebuild it. The fallback in the spec is also available: upstream has the `c-api` feature and `include/tinyasr.h`, but no tags or releases, so pin a commit.
+
+### 4. Model files
+No file needs a login. All three large files returned partial content for range requests, which resuming needs.
+
+| id | Commit | File | Bytes | SHA-256 (as downloaded) |
+|---|---|---|---|---|
+| asr-bn | `688bb321efd4609a4ff1378647faba0a6ce4e48e` | `models/bn.tzf.gz` | 35834382 | `acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791` |
+| vad | same | `models/silero_vad.onnx.gz` | 1936861 | `4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13` |
+| llm-mid | `60257f9f1d00ca1f24cc5ce3b829b4139be1ca2b` | `Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm` | 1597922856 | `c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e` |
+| llm-best | `c6a1202a829ddd234650c1adaebfa7215c935c8b` | `gemma-4-E2B-it.litertlm` | 2481831936 | `3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415` |
+
+- Unpacked sizes: `bn.tzf` 40115488 bytes, `silero_vad.onnx` 2204103 bytes.
+- Hashes for `asr-bn` and `vad` were confirmed by downloading. The LLM values are Hugging Face metadata; those files were not downloaded.
+- `gu-bn-pa-si-or-as.tzf.gz` also covers Bangla. We use `bn.tzf.gz`, the dedicated pack.
+- Published Bangla word error rate is 14.4% (FLEURS) and 9.9% (Common Voice 17). Users will need to edit transcripts.
+- `gemma-4-E2B-it.litertlm` is now 2.48 GB, not 2.6 GB. Its card reports 1450 MB of memory on an iPhone 17 Pro GPU.
+- Licenses: the three repositories are tagged Apache-2.0. Silero VAD itself is MIT (per TinyASRSwift), so its manifest entry should say MIT.
+
+## Still open
+
+1. **Increased memory limit on a free Apple team.** Apple's capability table lists only "Increased *Debugging* Memory Limit" (paid programs only), not the entitlement we use. Only a signed build can settle it. If signing fails, remove `CODE_SIGN_ENTITLEMENTS`; the LLM may then be killed for memory on some phones.
+2. **Network code in LiteRT-LM.** Its binary imports socket functions, and the package has a `ModelSync` downloader. We must not call `ModelSync`. Confirm with an App Privacy Report on a phone that no traffic occurs.
+3. **Bangla quality of both LLMs** is untested. Judge it in M4 on a phone.
+
+## Deviations and choices
+
+- The repository held an unrelated Flutter demo. It was removed at the owner's request and remains in git history.
+- `VoiceCore` is one Swift module with four folders, not four modules. A module and a protocol both named `ModelStore` would clash.
+- Bangla is the project's development region from the start, since changing it later is awkward.
+- `Features/` and `Intents/` are added when they get their first file. Permission texts and the privacy manifest arrive with the features that need them.
+- Proposed for M2: add `unpackedBytes` to `models.json`. Section 4 asks for a free-space check on the unpacked size, but the schema has no field for it.

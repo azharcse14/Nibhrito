@@ -1,0 +1,24 @@
+{
+  "originHash" : "15138674e89c4ff2cbc73edf0b7409fa76aba15a468e38f5b935d838ee7a76be",
+  "pins" : [
+    {
+      "identity" : "litert-lm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google-ai-edge/LiteRT-LM.git",
+      "state" : {
+        "revision" : "a38b9962f8f24a65b23d2d870770e43d7da2c8f6",
+        "version" : "0.21.0"
+      }
+    },
+    {
+      "identity" : "tinyasrswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/cayde-6/TinyASRSwift.git",
+      "state" : {
+        "revision" : "706a0c8591e524e80a542babc6b07658ccfcd8cb",
+        "version" : "0.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

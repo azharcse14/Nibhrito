@@ -1,16 +1,23 @@
-# type_writer_text_flutter
+# Nibhrito (নিভৃত)
 
-A new Flutter project.
+A private voice diary for iPhone. Speech recognition and the language model run on the phone; diary content never leaves it.
 
-## Getting Started
+Status: M0 (project skeleton). See `SPEC.md` for the plan and `DECISIONS.md` for verified facts and deviations.
 
-This project is a starting point for a Flutter application.
+## Build
 
-A few resources to get you started if this is your first Flutter project:
+Needs Xcode 27 on an Apple silicon Mac. The first package fetch is over 1 GB (LiteRT-LM history), so it can take many minutes.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```sh
+export GIT_LFS_SKIP_SMUDGE=1   # LiteRT-LM has LFS files we do not need
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# Device build without signing
+xcodebuild build -project Nibhrito.xcodeproj -scheme Nibhrito \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+
+# Tests
+cd Packages/VoiceCore
+xcodebuild test -scheme VoiceCore -destination 'platform=iOS Simulator,name=<simulator>'
+```
+
+To run on a phone, choose your team in Xcode under Signing & Capabilities.
